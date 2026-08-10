@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจัดการพรรณไม้</title>
+    <style>
+        /* การตกแต่งหน้าเว็บ (CSS) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0fdf4;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #166534;
+            text-align: center;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 40px;
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        input, textarea {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        button {
+            padding: 12px;
+            background-color: #22c55e;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #16a34a;
+        }
+        .plant-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .plant-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .plant-card h3 {
+            margin-top: 0;
+            color: #15803d;
+        }
+        .delete-btn {
+            background-color: #ef4444;
+            margin-top: 15px;
+            width: 100%;
+        }
+        .delete-btn:hover {
+            background-color: #dc2626;
+        }
+        .empty-message {
+            text-align: center;
+            color: #64748b;
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🌿 ระบบฐานข้อมูลพรรณไม้</h1>
+
+        <!-- ฟอร์มสำหรับเพิ่มข้อมูล -->
+        <form id="plantForm">
+            <input type="text" id="plantName" placeholder="ชื่อพรรณไม้ (เช่น ต้นมะม่วง)" required>
+            <input type="text" id="scientificName" placeholder="ชื่อวิทยาศาสตร์ (ถ้ามี)">
+            <textarea id="description" placeholder="รายละเอียด / ลักษณะเฉพาะ" rows="3" required></textarea>
+            <button type="submit">➕ เพิ่มข้อมูลพรรณไม้</button>
+        </form>
+
+        <h2>รายการพรรณไม้ในระบบ</h2>
+        <!-- พื้นที่แสดงข้อมูลพรรณไม้ -->
+        <div class="plant-list" id="plantList"></div>
+    </div>
+
+    <script>
+        // ส่วนของการทำงาน (JavaScript)
+        const form = document.getElementById('plantForm');
+        const plantList = document.getElementById('plantList');
+        
+        // ดึงข้อมูลจาก localStorage (ถ้ามี) หรือกำหนดเป็น Array ว่าง
+        let plants = JSON.parse(localStorage.getItem('plantsData')) || [];
+
+        // ฟังก์ชันแสดงข้อมูลพรรณไม้บนหน้าเว็บ
+        function renderPlants() {
+            plantList.innerHTML = '';
+            
+            if (plants.length === 0) {
+                plantList.innerHTML = '<p class="empty-message">ยังไม่มีข้อมูลพรรณไม้ในระบบ กรุณาเพิ่มข้อมูลด้านบน</p>';
+                return;
+            }
+
+            plants.forEach((plant, index) => {
+                const card = document.createElement('div');
+                card.className = 'plant-card';
+                card.innerHTML = `
+                    <h3>${plant.name}</h3>
+                    <p><strong>ชื่อวิทยาศาสตร์:</strong> <em>${plant.scName || '-'}</em></p>
+                    <p><strong>รายละเอียด:</strong> ${plant.desc}</p>
+                    <button class="delete-btn" onclick="deletePlant(${index})">🗑️ ลบข้อมูล</button>
+                `;
+                plantList.appendChild(card);
+            });
+        }
+
+        // ฟังก์ชันเพิ่มข้อมูล (ทำงานเมื่อกด Submit Form)
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // ป้องกันไม่ให้หน้าเว็บรีเฟรช
+
+            const newPlant = {
+                name: document.getElementById('plantName').value,
+                scName: document.getElementById('scientificName').value,
+                desc: document.getElementById('description').value
+            };
+
+            plants.push(newPlant); // เพิ่มเข้า Array
+            saveData(); // บันทึกลง localStorage
+            form.reset(); // ล้างค่าในฟอร์ม
+            renderPlants(); // อัปเดตหน้าจอแสดงผล
+        });
+
+        // ฟังก์ชันลบข้อมูล
+        function deletePlant(index) {
+            if(confirm('คุณแน่ใจหรือไม่ว่าต้องการลบพรรณไม้นี้?')) {
+                plants.splice(index, 1); // ลบข้อมูลตามตำแหน่ง Index
+                saveData(); // บันทึกข้อมูลที่อัปเดตแล้วลง localStorage
+                renderPlants(); // อัปเดตหน้าจอแสดงผล
+            }
+        }
+
+        // ฟังก์ชันบันทึกข้อมูลลง Browser
+        function saveData() {
+            localStorage.setItem('plantsData', JSON.stringify(plants));
+        }
+
+        // เรียกใช้งานฟังก์ชันแสดงผลครั้งแรกเมื่อโหลดหน้าเว็บ
+        renderPlants();
+    </script>
+</body>
+</html>
