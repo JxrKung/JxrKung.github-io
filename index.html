@@ -1275,7 +1275,10 @@
         if (statusEl) statusEl.textContent = 'กำลังโหลดข้อมูลจาก Google Sheets...';
         renderAll();
 
-        fetch(GAS_WEBAPP_URL + '?action=getState')
+        fetch(GAS_WEBAPP_URL + '?action=getState', {
+          method: 'GET',
+          redirect: 'follow'
+        })
           .then(res => {
             if (!res.ok) throw new Error('HTTP ' + res.status);
             return res.json();
