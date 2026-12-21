@@ -3,103 +3,126 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TIMEPULSE PIXEL HR — Employee Portal &amp; Admin Console</title>
+  <title>TIMEPULSE HR — Employee Portal &amp; Admin Console</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #f8fafc;
+      --bg-page: #f4f7fb;
       --bg-card: #ffffff;
-      --bg-subtle: #eff6ff;
+      --bg-subtle: #f1f5f9;
+      --bg-subtle-2: #e2e8f0;
       --bg-input: #ffffff;
+      --bg-header: rgba(255, 255, 255, 0.86);
       --ink: #0f172a;
-      --ink-muted: #475569;
-      --corp-blue: #1e40af;
-      --corp-blue-dark: #1e3a8a;
-      --corp-blue-soft: #dbeafe;
+      --ink-muted: #64748b;
+      --corp-blue: #2563eb;
+      --corp-blue-dark: #1d4ed8;
+      --corp-blue-soft: #eff6ff;
       --ontime-green: #10b981;
-      --ontime-green-bg: #d1fae5;
-      --ontime-green-ink: #065f46;
-      --border: #1e40af;
-      --shadow: #1e3a8a;
-      --accent-amber: #d97706;
-      --accent-amber-bg: #fef3c7;
+      --ontime-green-bg: #ecfdf5;
+      --ontime-green-ink: #047857;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 16px 40px -8px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+      --accent-amber: #b45309;
+      --accent-amber-bg: #fffbeb;
       --accent-red: #dc2626;
-      --accent-red-bg: #fee2e2;
+      --accent-red-bg: #fef2f2;
       --accent-purple: #4f46e5;
-      --accent-purple-bg: #e0e7ff;
-      --grid-dot: rgba(30, 64, 175, 0.08);
+      --accent-purple-bg: #eef2ff;
     }
 
     body.crt-dark {
       --bg-page: #0b1120;
-      --bg-card: #111c33;
-      --bg-subtle: #172544;
-      --bg-input: #0f172a;
-      --ink: #f8fafc;
+      --bg-card: #111b2e;
+      --bg-subtle: #17233b;
+      --bg-subtle-2: #223250;
+      --bg-input: #0d1626;
+      --bg-header: rgba(17, 27, 46, 0.86);
+      --ink: #f1f5f9;
       --ink-muted: #94a3b8;
-      --corp-blue: #3b82f6;
-      --corp-blue-dark: #1d4ed8;
-      --corp-blue-soft: rgba(59, 130, 246, 0.2);
+      --corp-blue: #60a5fa;
+      --corp-blue-dark: #3b82f6;
+      --corp-blue-soft: rgba(59, 130, 246, 0.15);
       --ontime-green: #10b981;
-      --ontime-green-bg: rgba(16, 185, 129, 0.18);
+      --ontime-green-bg: rgba(16, 185, 129, 0.15);
       --ontime-green-ink: #34d399;
-      --border: #3b82f6;
-      --shadow: #020617;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.6);
       --accent-amber: #fbbf24;
-      --accent-amber-bg: rgba(245, 158, 11, 0.18);
+      --accent-amber-bg: rgba(245, 158, 11, 0.15);
       --accent-red: #f87171;
-      --accent-red-bg: rgba(239, 68, 68, 0.18);
-      --accent-purple: #818cf8;
-      --accent-purple-bg: rgba(99, 102, 241, 0.2);
-      --grid-dot: rgba(59, 130, 246, 0.12);
+      --accent-red-bg: rgba(239, 68, 68, 0.15);
+      --accent-purple: #a5b4fc;
+      --accent-purple-bg: rgba(99, 102, 241, 0.18);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-page);
-      background-image: radial-gradient(var(--grid-dot) 1.5px, transparent 1.5px);
-      background-size: 16px 16px;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.06) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.06) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(99, 102, 241, 0.04) 0px, transparent 50%);
+      background-attachment: fixed;
       color: var(--ink);
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     .font-pixel {
-      font-family: 'Silkscreen', 'JetBrains Mono', monospace;
-      letter-spacing: 0.02em;
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', system-ui, sans-serif;
+      letter-spacing: -0.015em;
     }
 
     .font-mono-num {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modern-header {
+      background-color: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 12px rgba(15, 23, 42, 0.03);
     }
 
     .pixel-box {
       background-color: var(--bg-card);
-      border: 3px solid var(--border);
-      box-shadow: 4px 4px 0px var(--shadow);
-      border-radius: 2px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      border-radius: 16px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .pixel-box-sm {
       background-color: var(--bg-card);
-      border: 2px solid var(--border);
-      box-shadow: 3px 3px 0px var(--shadow);
-      border-radius: 2px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 12px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .pixel-btn {
-      border: 2.5px solid var(--border);
-      box-shadow: 3px 3px 0px var(--shadow);
-      border-radius: 2px;
-      font-weight: 700;
-      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      border-radius: 10px;
+      font-weight: 600;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -109,143 +132,226 @@
     }
 
     .pixel-btn:hover:not(:disabled) {
-      filter: brightness(1.04);
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0px var(--shadow);
+      filter: brightness(0.98);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
     }
 
     .pixel-btn:active:not(:disabled) {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px var(--shadow);
+      transform: translateY(0px) scale(0.985);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
     }
 
     .pixel-btn:disabled {
       opacity: 0.45;
       cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-primary-gradient {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.38) !important;
+    }
+
+    .btn-primary-gradient:hover:not(:disabled) {
+      filter: brightness(1.06) !important;
+      box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.48) !important;
+    }
+
+    .btn-emerald-gradient {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 14px -2px rgba(16, 185, 129, 0.38) !important;
+    }
+
+    .btn-emerald-gradient:hover:not(:disabled) {
+      filter: brightness(1.06) !important;
+      box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.48) !important;
     }
 
     .pixel-input {
       background-color: var(--bg-input);
       color: var(--ink);
-      border: 2px solid var(--border);
-      border-radius: 2px;
-      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0.56rem 0.85rem;
       font-size: 0.9rem;
       outline: none;
       width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
 
     .pixel-input:focus {
-      box-shadow: 0 0 0 2px var(--ontime-green);
+      border-color: var(--corp-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
     }
 
     .pixel-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
-      padding: 0.15rem 0.5rem;
-      border: 2px solid var(--border);
+      padding: 0.22rem 0.65rem;
+      border: 1px solid transparent;
       font-size: 0.72rem;
-      font-weight: 700;
-      border-radius: 2px;
+      font-weight: 600;
+      border-radius: 9999px;
       white-space: nowrap;
+      line-height: 1.25;
+    }
+
+    .role-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
 
     .role-btn {
-      border: 2.5px solid var(--border);
-      background-color: var(--bg-card);
-      color: var(--ink);
-      padding: 0.45rem 0.9rem;
-      font-weight: 700;
-      font-size: 0.84rem;
-      border-radius: 2px;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--ink-muted);
+      padding: 0.45rem 0.95rem;
+      font-weight: 600;
+      font-size: 0.83rem;
+      border-radius: 9px;
       cursor: pointer;
-      transition: all 0.1s ease;
+      transition: all 0.18s ease;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
     }
 
+    .role-btn:hover {
+      color: var(--ink);
+    }
+
     .role-btn.active-user {
-      background-color: #10b981;
-      color: #ffffff;
-      box-shadow: 3px 3px 0px var(--shadow);
-      transform: translate(-1px, -1px);
+      background-color: var(--bg-card);
+      color: #059669;
+      border-color: var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    body.crt-dark .role-btn.active-user {
+      color: #34d399;
     }
 
     .role-btn.active-admin {
-      background-color: #1e40af;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #ffffff;
-      box-shadow: 3px 3px 0px #10b981;
-      transform: translate(-1px, -1px);
+      box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.4);
     }
 
     .pixel-tab {
-      border: 2px solid var(--border);
-      background-color: var(--bg-card);
-      color: var(--ink);
-      padding: 0.42rem 0.85rem;
-      font-weight: 700;
-      font-size: 0.82rem;
-      border-radius: 2px;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--ink-muted);
+      padding: 0.5rem 0.95rem;
+      font-weight: 600;
+      font-size: 0.83rem;
+      border-radius: 10px;
       cursor: pointer;
-      transition: all 0.1s ease;
+      transition: all 0.16s ease;
       white-space: nowrap;
     }
 
+    .pixel-tab:hover {
+      color: var(--ink);
+      background-color: var(--bg-subtle);
+    }
+
     .pixel-tab.active {
-      background-color: var(--corp-blue);
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #ffffff;
-      box-shadow: 3px 3px 0px var(--ontime-green);
-      transform: translate(-1px, -1px);
+      box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35);
     }
 
     .pixel-progress-track {
-      height: 12px;
+      height: 8px;
       background-color: var(--bg-subtle);
-      border: 2px solid var(--border);
+      border-radius: 9999px;
       overflow: hidden;
     }
 
     .pixel-progress-fill {
       height: 100%;
-      transition: width 0.3s ease;
+      border-radius: 9999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .status-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       display: inline-block;
-      border: 1.5px solid var(--border);
+      border-radius: 9999px;
     }
 
-    @keyframes blinkPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
     .blink-dot {
-      animation: blinkPulse 1.2s infinite steps(2);
+      animation: pulseRing 2s infinite ease-in-out;
     }
 
-    canvas#pixel-stage {
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
-      width: 100%;
-      height: 100%;
-      display: block;
+    /* Modern Hero Banner */
+    .hero-banner {
+      background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 48%, #047857 100%);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.35);
+    }
+
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 82% 24%, rgba(52, 211, 153, 0.28) 0%, transparent 38%),
+        radial-gradient(circle at 18% 82%, rgba(96, 165, 250, 0.26) 0%, transparent 42%);
+      pointer-events: none;
+    }
+
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .hero-punch-flash {
+      animation: heroFlash 0.6s ease;
+    }
+
+    @keyframes heroFlash {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.015); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.35), 0 18px 36px -14px rgba(15, 23, 42, 0.35); }
+      100% { transform: scale(1); }
     }
 
     .slip-paper {
       background-color: #ffffff;
       color: #0f172a;
-      border: 3px solid #1e40af;
-      box-shadow: 6px 6px 0px #1e3a8a;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.32);
     }
 
     .slip-divider {
-      border-top: 2px dashed #1e40af;
+      border-top: 1.5px dashed #cbd5e1;
     }
 
     #toast-container {
@@ -256,7 +362,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.6rem;
-      max-width: 340px;
+      max-width: 360px;
     }
 
     #ai-bot-fab {
@@ -264,105 +370,100 @@
       bottom: 1.25rem;
       right: 1.25rem;
       z-index: 70;
-      width: 3.5rem;
-      height: 3.5rem;
-      background-color: #1e40af;
+      width: 3.6rem;
+      height: 3.6rem;
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
       color: #ffffff;
-      border: 3px solid var(--border);
-      box-shadow: 4px 4px 0px #10b981;
-      border-radius: 4px;
+      border: none;
+      box-shadow: 0 10px 26px -4px rgba(37, 99, 235, 0.52);
+      border-radius: 9999px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
-    }
-
-    body.crt-dark #ai-bot-fab {
-      background-color: #2563eb;
-      border-color: #f8fafc;
-      box-shadow: 4px 4px 0px #10b981;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
     }
 
     #ai-bot-fab:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px #10b981;
-      filter: brightness(1.06);
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 14px 32px -4px rgba(37, 99, 235, 0.62);
+      filter: brightness(1.05);
     }
 
     #ai-bot-fab:active {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0px #10b981;
+      transform: scale(0.96);
     }
 
     #ai-bot-fab .fab-ping {
       position: absolute;
-      top: -5px;
-      right: -5px;
-      width: 13px;
-      height: 13px;
+      top: 2px;
+      right: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
       background-color: #10b981;
       border: 2px solid #ffffff;
-      animation: blinkPulse 1.4s infinite steps(2);
+      animation: pulseRing 2s infinite ease-in-out;
     }
 
     #ai-bot-panel {
       position: fixed;
-      bottom: 5.5rem;
+      bottom: 5.75rem;
       right: 1.25rem;
       z-index: 75;
-      width: min(370px, calc(100vw - 2rem));
-      max-height: min(520px, calc(100vh - 7.5rem));
+      width: min(380px, calc(100vw - 2rem));
+      max-height: min(540px, calc(100vh - 7.5rem));
       display: flex;
       flex-direction: column;
       background-color: var(--bg-card);
-      border: 3px solid var(--border);
-      box-shadow: 6px 6px 0px var(--shadow);
-      border-radius: 2px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      border-radius: 20px;
       overflow: hidden;
     }
 
     .ai-msg-bot {
       background-color: var(--bg-subtle);
       color: var(--ink);
-      border: 2px solid var(--border);
-      border-radius: 2px;
-      padding: 0.55rem 0.7rem;
-      font-size: 0.8rem;
-      line-height: 1.45;
+      border: 1px solid var(--border);
+      border-radius: 14px 14px 14px 4px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.82rem;
+      line-height: 1.5;
       align-self: flex-start;
       max-width: 90%;
       white-space: pre-line;
     }
 
     .ai-msg-user {
-      background-color: #1e40af;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #ffffff;
-      border: 2px solid #1e3a8a;
-      border-radius: 2px;
-      padding: 0.5rem 0.7rem;
-      font-size: 0.8rem;
-      line-height: 1.4;
+      border-radius: 14px 14px 4px 14px;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.82rem;
+      line-height: 1.45;
       align-self: flex-end;
       max-width: 85%;
       white-space: pre-line;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
     }
 
     .ai-chip {
-      border: 2px solid var(--border);
+      border: 1px solid var(--border);
       background-color: var(--bg-card);
       color: var(--corp-blue);
-      padding: 0.25rem 0.55rem;
+      padding: 0.3rem 0.7rem;
       font-size: 0.72rem;
-      font-weight: 700;
-      border-radius: 2px;
+      font-weight: 600;
+      border-radius: 9999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.1s ease, color 0.1s ease;
+      transition: all 0.15s ease;
     }
 
     .ai-chip:hover {
-      background-color: #1e40af;
+      background-color: #2563eb;
+      border-color: #2563eb;
       color: #ffffff;
     }
 
@@ -371,31 +472,37 @@
     }
 
     body.crt-dark .ai-chip:hover {
-      background-color: #10b981;
-      color: #0b1120;
-      border-color: #10b981;
+      background-color: #3b82f6;
+      color: #ffffff;
+      border-color: #3b82f6;
     }
 
     .pixel-table th {
       background-color: var(--bg-subtle);
-      border-bottom: 2.5px solid var(--border);
+      border-bottom: 1px solid var(--border);
       text-align: left;
-      padding: 0.62rem 0.7rem;
-      font-size: 0.76rem;
-      font-weight: 700;
+      padding: 0.78rem 0.9rem;
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
       white-space: nowrap;
-      color: var(--corp-blue);
-    }
-
-    body.crt-dark .pixel-table th {
-      color: #93c5fd;
+      color: var(--ink-muted);
     }
 
     .pixel-table td {
-      border-bottom: 1.5px dashed var(--border);
-      padding: 0.6rem 0.7rem;
-      font-size: 0.83rem;
+      border-bottom: 1px solid var(--border);
+      padding: 0.78rem 0.9rem;
+      font-size: 0.84rem;
       vertical-align: middle;
+    }
+
+    .pixel-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pixel-table tbody tr {
+      transition: background-color 0.12s ease;
     }
 
     .pixel-table tbody tr:hover {
@@ -405,7 +512,9 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       z-index: 80;
       display: flex;
       align-items: center;
@@ -417,58 +526,75 @@
       display: none !important;
     }
 
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px -6px rgba(15, 23, 42, 0.1);
+    }
+
+    .kpi-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: var(--bg-subtle); }
-    ::-webkit-scrollbar-thumb { background: var(--border); }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- ==================== HEADER & ROLE PORTAL SWITCHER ==================== -->
-  <header class="sticky top-0 z-30 border-b-[3px] border-[var(--border)] bg-[var(--bg-card)]">
-    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 pixel-box-sm flex items-center justify-center bg-[#1e40af] shrink-0" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges">
-            <rect x="2" y="1" width="8" height="1" fill="#f8fafc"/>
-            <rect x="1" y="2" width="1" height="8" fill="#f8fafc"/>
-            <rect x="10" y="2" width="1" height="8" fill="#f8fafc"/>
-            <rect x="2" y="10" width="8" height="1" fill="#f8fafc"/>
-            <rect x="2" y="2" width="8" height="8" fill="#1e3a8a"/>
-            <rect x="5" y="3" width="1" height="4" fill="#10b981"/>
-            <rect x="6" y="6" width="3" height="1" fill="#f8fafc"/>
-            <rect x="3" y="3" width="1" height="1" fill="#10b981"/>
+  <header class="sticky top-0 z-30 modern-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-br from-blue-600 to-indigo-600 shadow-md shadow-blue-500/25 shrink-0" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15.5 14"/>
           </svg>
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="font-pixel text-sm sm:text-base font-bold leading-tight text-[var(--corp-blue)]">TIMEPULSE PIXEL HR</h1>
-            <span id="header-role-badge" class="pixel-badge bg-[var(--ontime-green-bg)] text-[var(--ontime-green-ink)] font-pixel text-[10px]">EMPLOYEE PORTAL</span>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight text-[var(--ink)]">TIMEPULSE <span class="text-[var(--corp-blue)]">HR</span></h1>
+            <span id="header-role-badge" class="pixel-badge bg-[var(--ontime-green-bg)] text-[var(--ontime-green-ink)] text-[10px] tracking-wide">EMPLOYEE PORTAL</span>
           </div>
-          <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] font-medium">Corporate Smart &amp; Clock Pixel · เชื่อมต่อฐานข้อมูล Google Sheets</p>
+          <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] font-medium">ระบบลงเวลาทำงานอัจฉริยะ · เชื่อมต่อ Google Sheets</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-2.5 ml-auto">
-        <div class="pixel-box-sm px-2.5 py-1 bg-[var(--bg-subtle)] flex items-center gap-2">
+        <div class="px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border)] flex items-center gap-2.5">
           <span class="status-dot bg-[#10b981] blink-dot"></span>
           <div class="leading-tight">
-            <div id="live-clock" class="font-mono-num text-xs sm:text-sm font-bold text-[var(--corp-blue)]">09:00:00</div>
+            <div id="live-clock" class="font-mono-num text-xs sm:text-sm font-bold text-[var(--ink)]">09:00:00</div>
             <div id="live-date" class="text-[10px] text-[var(--ink-muted)]">ศุกร์ 4 ธ.ค. 2569</div>
           </div>
         </div>
-        <button id="btn-sfx" type="button" class="pixel-btn px-2.5 py-1.5 text-xs bg-[var(--bg-subtle)] text-[var(--ink)]" title="เปิด/ปิดเสียงตอกบัตร 8-bit">
-          <span id="sfx-label">🔊 8-BIT</span>
+        <button id="btn-sfx" type="button" class="pixel-btn px-3 py-2 text-xs bg-[var(--bg-card)] text-[var(--ink)]" title="เปิด/ปิดเสียงแจ้งเตือน">
+          <span id="sfx-label">🔊 เสียง</span>
         </button>
-        <button id="btn-theme" type="button" class="pixel-btn px-2.5 py-1.5 text-xs bg-[var(--bg-subtle)] text-[var(--ink)]" title="สลับโหมดกลางวัน / กลางคืน">
-          <span id="theme-label">🌙 NIGHT</span>
+        <button id="btn-theme" type="button" class="pixel-btn px-3 py-2 text-xs bg-[var(--bg-card)] text-[var(--ink)]" title="สลับโหมดกลางวัน / กลางคืน">
+          <span id="theme-label">🌙 โหมดมืด</span>
         </button>
       </div>
     </div>
 
-    <div class="border-t-2 border-[var(--border)] bg-[var(--bg-subtle)]">
-      <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 overflow-x-auto">
+    <div class="border-t border-[var(--border)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="role-switcher overflow-x-auto">
           <button id="btn-portal-employee" type="button" class="role-btn active-user">
             👤 หน้าพนักงาน (ลงเวลาด้วยรหัส)
           </button>
@@ -477,7 +603,7 @@
           </button>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btn-sync-sheet" type="button" class="pixel-btn px-2.5 py-1 text-xs bg-[var(--bg-card)] text-[var(--corp-blue)]" title="ดึงข้อมูลล่าสุดจาก Google Sheets">
+          <button id="btn-sync-sheet" type="button" class="pixel-btn px-3 py-1.5 text-xs bg-[var(--corp-blue-soft)] text-[var(--corp-blue)] border-transparent" title="ดึงข้อมูลล่าสุดจาก Google Sheets">
             ↻ ซิงก์ข้อมูล
           </button>
         </div>
@@ -486,47 +612,55 @@
   </header>
 
   <!-- ==================== MAIN WORKSPACE ==================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 space-y-5">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
     <!-- PORTAL 1: EMPLOYEE PORTAL -->
-    <section id="portal-employee" class="space-y-5">
-      <div class="pixel-box overflow-hidden">
-        <div class="bg-[#1e40af] text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2 border-b-2 border-[var(--border)]">
-          <div class="flex items-center gap-2">
-            <span class="status-dot bg-[#10b981] blink-dot border-white"></span>
-            <span class="font-pixel text-xs sm:text-sm tracking-wide">TIMEPULSE HQ · PIXEL PUNCH-CLOCK LOBBY</span>
+    <section id="portal-employee" class="space-y-6">
+      <div id="modern-hero-card" class="hero-banner p-6 sm:p-8 text-white">
+        <div class="hero-grid-overlay" aria-hidden="true"></div>
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium text-emerald-100">
+              <span class="status-dot bg-[#34d399] blink-dot"></span>
+              <span id="stage-status-text">กำลังเชื่อมต่อ Google Sheets...</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">ยินดีต้อนรับสู่ระบบลงเวลา TimePulse HR</h2>
+            <p class="text-xs sm:text-sm text-blue-100/85 leading-relaxed">บันทึกเวลาเข้า-ออกงาน พักเบรก และรับสลิปยืนยันอัตโนมัติ พร้อมซิงก์ข้อมูลขึ้น Google Sheets แบบเรียลไทม์</p>
           </div>
-          <span id="stage-status-text" class="font-mono-num text-[11px] text-blue-100">กำลังเชื่อมต่อ Google Sheets...</span>
-        </div>
-        <div class="relative h-36 sm:h-44 w-full bg-[#dbeafe]">
-          <canvas id="pixel-stage" aria-label="แอนิเมชันนาฬิกาตอกบัตรและพนักงานเดินเข้าออฟฟิศสไตล์ Pixel Art"></canvas>
+          <div class="hidden sm:flex items-center gap-3 shrink-0">
+            <div class="px-5 py-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 text-right">
+              <div class="text-[11px] uppercase tracking-wider text-blue-200 font-semibold">Live System</div>
+              <div id="hero-live-clock" class="font-mono-num text-2xl font-bold text-white tracking-tight">09:00:00</div>
+              <div class="text-[11px] text-emerald-300 font-medium mt-0.5">● Online &amp; Synced</div>
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- STEP A: Employee ID Login Gate -->
       <div id="emp-login-gate" class="max-w-xl mx-auto">
-        <div class="pixel-box p-5 sm:p-6 space-y-4">
-          <div class="text-center border-b-2 border-[var(--border)] pb-3">
-            <div class="inline-flex items-center justify-center w-12 h-12 pixel-box-sm bg-[var(--ontime-green-bg)] text-2xl mb-2">🪪</div>
-            <h2 class="font-pixel text-base sm:text-lg font-bold text-[var(--corp-blue)]">EMPLOYEE CLOCK-IN LOGIN</h2>
+        <div class="pixel-box p-6 sm:p-8 space-y-5">
+          <div class="text-center border-b border-[var(--border)] pb-4">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[var(--ontime-green-bg)] text-2xl mb-3 shadow-sm">🪪</div>
+            <h2 class="text-lg sm:text-xl font-bold text-[var(--ink)]">เข้าสู่ระบบลงเวลาพนักงาน</h2>
             <p class="text-xs sm:text-sm text-[var(--ink-muted)] mt-1">กรอกรหัสประจำตัวพนักงาน (EMP-001 ถึง EMP-015) เพื่อเข้าสู่หน้าลงเวลาเข้า-ออกงาน</p>
           </div>
 
           <form id="form-emp-login" class="space-y-3">
             <div>
-              <label for="emp-login-id" class="block text-xs font-bold mb-1">รหัสพนักงาน (Employee ID)</label>
+              <label for="emp-login-id" class="block text-xs font-semibold text-[var(--ink-muted)] mb-1.5">รหัสพนักงาน (Employee ID)</label>
               <div class="flex gap-2">
-                <input id="emp-login-id" type="text" class="pixel-input font-mono-num uppercase text-base font-bold" placeholder="เช่น EMP-001" autocomplete="off" required />
-                <button type="submit" class="pixel-btn px-5 py-2.5 text-sm bg-[#10b981] text-white shrink-0">
+                <input id="emp-login-id" type="text" class="pixel-input font-mono-num uppercase text-base font-semibold" placeholder="เช่น EMP-001" autocomplete="off" required />
+                <button type="submit" class="pixel-btn btn-emerald-gradient px-5 py-2.5 text-sm shrink-0">
                   🔓 เข้าสู่ระบบ
                 </button>
               </div>
-              <p id="emp-login-error" class="text-xs text-[var(--accent-red)] font-bold mt-1.5 hidden-el"></p>
+              <p id="emp-login-error" class="text-xs text-[var(--accent-red)] font-semibold mt-1.5 hidden-el"></p>
             </div>
           </form>
 
-          <div class="pt-2 border-t-2 border-dashed border-[var(--border)]">
-            <p class="text-[11px] font-bold text-[var(--ink-muted)] mb-2">คลิกเลือกรหัสพนักงานจากฐานข้อมูล Google Sheets:</p>
+          <div class="pt-3 border-t border-[var(--border)]">
+            <p class="text-xs font-medium text-[var(--ink-muted)] mb-2.5">คลิกเลือกรหัสพนักงานจากฐานข้อมูล Google Sheets:</p>
             <div id="emp-quick-chips" class="flex flex-wrap gap-2"></div>
           </div>
         </div>
@@ -535,26 +669,26 @@
       <!-- STEP B: Logged-In Employee Personal Workspace -->
       <div id="emp-workspace" class="hidden-el grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-6 space-y-4">
-          <div class="pixel-box p-4 sm:p-5">
-            <div class="flex items-center justify-between gap-2 border-b-2 border-[var(--border)] pb-3 mb-4">
+          <div class="pixel-box p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-3.5 mb-4">
               <div>
-                <h2 class="font-pixel text-sm sm:text-base font-bold text-[var(--corp-blue)]">MY TIME-CLOCK TERMINAL</h2>
-                <p class="text-xs text-[var(--ink-muted)]">บันทึกเวลาเข้า-ออกงาน และรับสลิปยืนยันทันที</p>
+                <h2 class="text-base sm:text-lg font-bold text-[var(--ink)]">ลงเวลาเข้า-ออกงาน</h2>
+                <p class="text-xs text-[var(--ink-muted)]">บันทึกเวลาทำงานและรับสลิปยืนยันทันที</p>
               </div>
-              <button id="btn-emp-logout" type="button" class="pixel-btn px-2.5 py-1 text-xs bg-[var(--accent-red-bg)] text-[var(--accent-red)] shrink-0">
-                🚪 เปลี่ยนรหัสพนักงาน
+              <button id="btn-emp-logout" type="button" class="pixel-btn px-3 py-1.5 text-xs bg-[var(--accent-red-bg)] text-[var(--accent-red)] border-transparent shrink-0">
+                🚪 เปลี่ยนรหัส
               </button>
             </div>
 
-            <div class="pixel-box-sm p-3.5 bg-[var(--bg-subtle)] flex items-center gap-3.5 mb-4">
-              <div id="kiosk-avatar" class="w-16 h-16 pixel-box-sm bg-[var(--bg-card)] flex items-center justify-center shrink-0"></div>
+            <div class="pixel-box-sm p-4 bg-[var(--bg-subtle)] flex items-center gap-4 mb-5">
+              <div id="kiosk-avatar" class="w-16 h-16 rounded-2xl bg-[var(--bg-card)] border border-[var(--border)] shadow-sm flex items-center justify-center shrink-0 overflow-hidden"></div>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span id="kiosk-emp-name" class="font-bold text-base truncate">-</span>
-                  <span id="kiosk-emp-id" class="font-mono-num text-xs px-2 py-0.5 bg-[var(--bg-card)] border-2 border-[var(--border)] font-bold text-[var(--corp-blue)]">-</span>
+                  <span id="kiosk-emp-id" class="font-mono-num text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--corp-blue-soft)] text-[var(--corp-blue)] font-semibold">-</span>
                 </div>
                 <p id="kiosk-emp-role" class="text-xs text-[var(--ink-muted)] truncate mt-0.5">-</p>
-                <p id="kiosk-emp-shift" class="text-xs font-mono-num font-bold text-[var(--corp-blue)] mt-0.5">กะงาน: -</p>
+                <p id="kiosk-emp-shift" class="text-xs font-mono-num font-medium text-[var(--ink-muted)] mt-0.5">กะงาน: -</p>
                 <div class="mt-2 flex items-center gap-2 flex-wrap">
                   <span id="kiosk-emp-status" class="pixel-badge text-[11px]">-</span>
                   <span id="kiosk-emp-times" class="font-mono-num text-xs text-[var(--ink-muted)]"></span>
@@ -562,47 +696,47 @@
               </div>
             </div>
 
-            <div class="space-y-3.5">
+            <div class="space-y-4">
               <div>
-                <span class="block text-xs font-bold mb-1">รูปแบบการทำงานวันนี้</span>
+                <span class="block text-xs font-semibold text-[var(--ink-muted)] mb-1.5">รูปแบบการทำงานวันนี้</span>
                 <div class="grid grid-cols-3 gap-2">
-                  <button type="button" data-mode="Office" class="mode-btn pixel-btn py-2 px-2 text-xs bg-[#1e40af] text-white">🏢 ออฟฟิศ</button>
-                  <button type="button" data-mode="WFH" class="mode-btn pixel-btn py-2 px-2 text-xs bg-[var(--bg-card)] text-[var(--ink)]">🏠 WFH</button>
-                  <button type="button" data-mode="Onsite" class="mode-btn pixel-btn py-2 px-2 text-xs bg-[var(--bg-card)] text-[var(--ink)]">📍 นอกสถานที่</button>
+                  <button type="button" data-mode="Office" class="mode-btn pixel-btn btn-primary-gradient py-2.5 px-2 text-xs">🏢 ออฟฟิศ</button>
+                  <button type="button" data-mode="WFH" class="mode-btn pixel-btn py-2.5 px-2 text-xs bg-[var(--bg-card)] text-[var(--ink)]">🏠 WFH</button>
+                  <button type="button" data-mode="Onsite" class="mode-btn pixel-btn py-2.5 px-2 text-xs bg-[var(--bg-card)] text-[var(--ink)]">📍 นอกสถานที่</button>
                 </div>
               </div>
 
               <div>
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-xs font-bold">เวลาตอกบัตร (เวลาจริง หรือจำลองทดสอบ)</span>
-                  <span id="sim-time-display" class="font-mono-num text-xs font-bold text-[var(--corp-blue)]">ใช้เวลาจริง</span>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-semibold text-[var(--ink-muted)]">เวลาตอกบัตร (เวลาจริง หรือจำลองทดสอบ)</span>
+                  <span id="sim-time-display" class="font-mono-num text-xs font-semibold text-[var(--corp-blue)]">ใช้เวลาจริง</span>
                 </div>
                 <div class="grid grid-cols-4 gap-1.5">
-                  <button type="button" data-sim="live" class="sim-btn pixel-btn py-1.5 text-[11px] bg-[var(--corp-blue-soft)] text-[var(--corp-blue)]">เวลาจริง</button>
-                  <button type="button" data-sim="08:45" class="sim-btn pixel-btn py-1.5 text-[11px] bg-[var(--bg-card)] text-[var(--ink)]">08:45</button>
-                  <button type="button" data-sim="09:22" class="sim-btn pixel-btn py-1.5 text-[11px] bg-[var(--bg-card)] text-[var(--ink)]">09:22 สาย</button>
-                  <button type="button" data-sim="18:45" class="sim-btn pixel-btn py-1.5 text-[11px] bg-[var(--bg-card)] text-[var(--ink)]">18:45 OT</button>
+                  <button type="button" data-sim="live" class="sim-btn pixel-btn py-2 text-[11px] bg-[var(--corp-blue-soft)] text-[var(--corp-blue)] border-transparent">เวลาจริง</button>
+                  <button type="button" data-sim="08:45" class="sim-btn pixel-btn py-2 text-[11px] bg-[var(--bg-card)] text-[var(--ink)]">08:45</button>
+                  <button type="button" data-sim="09:22" class="sim-btn pixel-btn py-2 text-[11px] bg-[var(--bg-card)] text-[var(--ink)]">09:22 สาย</button>
+                  <button type="button" data-sim="18:45" class="sim-btn pixel-btn py-2 text-[11px] bg-[var(--bg-card)] text-[var(--ink)]">18:45 OT</button>
                 </div>
               </div>
 
               <div>
-                <label for="kiosk-note" class="block text-xs font-bold mb-1">หมายเหตุ (ไม่บังคับ)</label>
+                <label for="kiosk-note" class="block text-xs font-semibold text-[var(--ink-muted)] mb-1.5">หมายเหตุ (ไม่บังคับ)</label>
                 <input id="kiosk-note" type="text" class="pixel-input" placeholder="เช่น ประชุมลูกค้าช่วงเช้า, ทำรายงานประจำเดือน..." maxlength="80" />
               </div>
 
               <div class="grid grid-cols-2 gap-3 pt-1">
-                <button id="btn-clock-in" type="button" class="pixel-btn py-3.5 px-3 text-sm bg-[#10b981] text-white">
+                <button id="btn-clock-in" type="button" class="pixel-btn btn-emerald-gradient py-3.5 px-3 text-sm">
                   ▶ เข้างาน (Check-In)
                 </button>
-                <button id="btn-clock-out" type="button" class="pixel-btn py-3.5 px-3 text-sm bg-[#1e40af] text-white">
+                <button id="btn-clock-out" type="button" class="pixel-btn btn-primary-gradient py-3.5 px-3 text-sm">
                   ■ ออกงาน (Check-Out)
                 </button>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button id="btn-toggle-break" type="button" class="pixel-btn py-2 px-2 text-xs bg-[var(--accent-amber-bg)] text-[var(--accent-amber)]">
+                <button id="btn-toggle-break" type="button" class="pixel-btn py-2.5 px-2 text-xs bg-[var(--accent-amber-bg)] text-[var(--accent-amber)] border-transparent">
                   ☕ พักเบรก
                 </button>
-                <button id="btn-view-last-slip" type="button" class="pixel-btn py-2 px-2 text-xs bg-[var(--bg-subtle)] text-[var(--corp-blue)]">
+                <button id="btn-view-last-slip" type="button" class="pixel-btn py-2.5 px-2 text-xs bg-[var(--bg-subtle)] text-[var(--corp-blue)]">
                   🧾 ดูสลิปของฉันล่าสุด
                 </button>
               </div>
@@ -612,27 +746,27 @@
 
         <div class="lg:col-span-6 space-y-4">
           <div class="grid grid-cols-3 gap-3">
-            <div class="pixel-box-sm p-3 text-center">
-              <p class="text-[11px] font-bold text-[var(--ink-muted)]">ตรงเวลาสะสม</p>
-              <p id="emp-my-ontime" class="font-pixel text-xl font-bold text-[#10b981] mt-1">0%</p>
+            <div class="pixel-box-sm p-4 text-center">
+              <p class="text-[11px] font-medium text-[var(--ink-muted)]">ตรงเวลาสะสม</p>
+              <p id="emp-my-ontime" class="font-mono-num text-2xl font-bold text-[#10b981] mt-1">0%</p>
             </div>
-            <div class="pixel-box-sm p-3 text-center">
-              <p class="text-[11px] font-bold text-[var(--ink-muted)]">Streak ต่อเนื่อง</p>
-              <p id="emp-my-streak" class="font-pixel text-xl font-bold text-[var(--corp-blue)] mt-1">🔥 0 วัน</p>
+            <div class="pixel-box-sm p-4 text-center">
+              <p class="text-[11px] font-medium text-[var(--ink-muted)]">Streak ต่อเนื่อง</p>
+              <p id="emp-my-streak" class="font-mono-num text-2xl font-bold text-[var(--corp-blue)] mt-1">🔥 0 วัน</p>
             </div>
-            <div class="pixel-box-sm p-3 text-center">
-              <p class="text-[11px] font-bold text-[var(--ink-muted)]">OT เดือนนี้</p>
-              <p id="emp-my-ot" class="font-pixel text-xl font-bold text-[var(--accent-purple)] mt-1">0.0h</p>
+            <div class="pixel-box-sm p-4 text-center">
+              <p class="text-[11px] font-medium text-[var(--ink-muted)]">OT เดือนนี้</p>
+              <p id="emp-my-ot" class="font-mono-num text-2xl font-bold text-[var(--accent-purple)] mt-1">0.0h</p>
             </div>
           </div>
 
-          <div class="pixel-box p-4 sm:p-5">
-            <div class="flex items-center justify-between border-b-2 border-[var(--border)] pb-2.5 mb-3">
+          <div class="pixel-box p-5 sm:p-6">
+            <div class="flex items-center justify-between border-b border-[var(--border)] pb-3 mb-3.5">
               <div>
-                <h3 class="font-pixel text-xs sm:text-sm font-bold text-[var(--corp-blue)]">MY ATTENDANCE HISTORY · ประวัติลงเวลาของฉัน</h3>
-                <p class="text-[11px] text-[var(--ink-muted)]">แสดงเฉพาะข้อมูลการลงเวลาและสลิปยืนยันของคุณ</p>
+                <h3 class="text-sm sm:text-base font-bold text-[var(--ink)]">ประวัติการลงเวลาของฉัน</h3>
+                <p class="text-xs text-[var(--ink-muted)]">แสดงเฉพาะข้อมูลการลงเวลาและสลิปยืนยันของคุณ</p>
               </div>
-              <span id="emp-my-log-count" class="font-mono-num text-xs text-[var(--ink-muted)]">0 รายการ</span>
+              <span id="emp-my-log-count" class="pixel-badge bg-[var(--bg-subtle)] text-[var(--ink-muted)] font-mono-num text-[11px]">0 รายการ</span>
             </div>
             <div id="emp-my-logs-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
           </div>
@@ -642,24 +776,24 @@
 
     <!-- PORTAL 2: ADMIN CONSOLE -->
     <section id="portal-admin" class="hidden-el space-y-5">
-      <div id="admin-login-gate" class="max-w-md mx-auto my-6">
-        <div class="pixel-box p-5 sm:p-6 space-y-4">
-          <div class="text-center border-b-2 border-[var(--border)] pb-3">
-            <div class="inline-flex items-center justify-center w-12 h-12 pixel-box-sm bg-[var(--corp-blue-soft)] text-2xl mb-2">🛡️</div>
-            <h2 class="font-pixel text-base font-bold text-[var(--corp-blue)]">HR ADMIN CONSOLE LOGIN</h2>
+      <div id="admin-login-gate" class="max-w-md mx-auto my-8">
+        <div class="pixel-box p-6 sm:p-8 space-y-5">
+          <div class="text-center border-b border-[var(--border)] pb-4">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[var(--corp-blue-soft)] text-2xl mb-3 shadow-sm">🛡️</div>
+            <h2 class="text-lg font-bold text-[var(--ink)]">HR Admin Console</h2>
             <p class="text-xs text-[var(--ink-muted)] mt-1">สำหรับผู้ดูแลระบบ HR ดูสถิติการทำงานและจัดการข้อมูลพนักงาน</p>
           </div>
-          <form id="form-admin-login" class="space-y-3">
+          <form id="form-admin-login" class="space-y-3.5">
             <div>
-              <label for="admin-user" class="block text-xs font-bold mb-1">ชื่อผู้ใช้ Admin</label>
+              <label for="admin-user" class="block text-xs font-semibold text-[var(--ink-muted)] mb-1">ชื่อผู้ใช้ Admin</label>
               <input id="admin-user" type="text" class="pixel-input font-mono-num" autocomplete="off" required />
             </div>
             <div>
-              <label for="admin-pin" class="block text-xs font-bold mb-1">รหัสผ่าน / PIN</label>
+              <label for="admin-pin" class="block text-xs font-semibold text-[var(--ink-muted)] mb-1">รหัสผ่าน / PIN</label>
               <input id="admin-pin" type="password" class="pixel-input font-mono-num" autocomplete="off" required />
             </div>
-            <p id="admin-login-error" class="text-xs text-[var(--accent-red)] font-bold hidden-el"></p>
-            <button type="submit" class="pixel-btn w-full py-2.5 text-sm bg-[#1e40af] text-white">
+            <p id="admin-login-error" class="text-xs text-[var(--accent-red)] font-semibold hidden-el"></p>
+            <button type="submit" class="pixel-btn btn-primary-gradient w-full py-2.5 text-sm">
               🔓 เข้าสู่หน้า Admin Console
             </button>
           </form>
@@ -667,65 +801,65 @@
       </div>
 
       <div id="admin-workspace" class="hidden-el space-y-5">
-        <div class="pixel-box-sm p-3 bg-[var(--bg-card)] flex flex-wrap items-center justify-between gap-2">
-          <nav class="flex items-center gap-2 overflow-x-auto" aria-label="เมนูผู้ดูแลระบบ">
+        <div class="pixel-box-sm p-2.5 bg-[var(--bg-card)] flex flex-wrap items-center justify-between gap-2">
+          <nav class="flex items-center gap-1.5 overflow-x-auto" aria-label="เมนูผู้ดูแลระบบ">
             <button type="button" data-admin-tab="analytics" class="pixel-tab active">📊 กราฟสถิติการทำงาน</button>
             <button type="button" data-admin-tab="logs" class="pixel-tab">📋 ประวัติลงเวลาทั้งหมด &amp; CSV</button>
-            <button type="button" data-admin-tab="staff" class="pixel-tab">👾 จัดการพนักงาน &amp; สถานะสด</button>
+            <button type="button" data-admin-tab="staff" class="pixel-tab">👥 จัดการพนักงาน &amp; สถานะสด</button>
           </nav>
-          <button id="btn-admin-logout" type="button" class="pixel-btn px-2.5 py-1 text-xs bg-[var(--accent-red-bg)] text-[var(--accent-red)] shrink-0">
-            🔒 ออกจากระบบ Admin
+          <button id="btn-admin-logout" type="button" class="pixel-btn px-3 py-1.5 text-xs bg-[var(--accent-red-bg)] text-[var(--accent-red)] border-transparent shrink-0">
+            🔒 ออกจากระบบ
           </button>
         </div>
 
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="สรุปภาพรวมองค์กรวันนี้">
-          <div class="pixel-box p-3.5 flex items-center justify-between">
-            <div>
-              <p class="text-xs font-bold text-[var(--ink-muted)]">เข้างานวันนี้ (ทั้งองค์กร)</p>
-              <div class="flex items-baseline gap-1.5 mt-1">
-                <span id="kpi-present" class="font-pixel text-2xl sm:text-3xl font-bold text-[#10b981]">0</span>
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4" aria-label="สรุปภาพรวมองค์กรวันนี้">
+          <div class="pixel-box kpi-card p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs font-medium text-[var(--ink-muted)]">เข้างานวันนี้ (ทั้งองค์กร)</p>
+              <div class="flex items-baseline gap-1.5 mt-1.5">
+                <span id="kpi-present" class="font-mono-num text-2xl sm:text-3xl font-bold text-[#10b981]">0</span>
                 <span id="kpi-total-staff" class="text-xs font-mono-num text-[var(--ink-muted)]">/ 0 คน</span>
               </div>
-              <p id="kpi-wfh-note" class="text-[11px] text-[var(--ink-muted)] mt-0.5">ออฟฟิศ 0 · WFH 0</p>
+              <p id="kpi-wfh-note" class="text-[11px] text-[var(--ink-muted)] mt-1">ออฟฟิศ 0 · WFH 0</p>
             </div>
-            <div class="w-11 h-11 pixel-box-sm bg-[var(--ontime-green-bg)] flex items-center justify-center text-xl">🏢</div>
+            <div class="kpi-icon bg-[var(--ontime-green-bg)]">🏢</div>
           </div>
 
-          <div class="pixel-box p-3.5 flex items-center justify-between">
-            <div>
-              <p class="text-xs font-bold text-[var(--ink-muted)]">มาสาย (เกินเวลากะ)</p>
-              <div class="flex items-baseline gap-1.5 mt-1">
-                <span id="kpi-late" class="font-pixel text-2xl sm:text-3xl font-bold text-[var(--accent-amber)]">0</span>
+          <div class="pixel-box kpi-card p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs font-medium text-[var(--ink-muted)]">มาสาย (เกินเวลากะ)</p>
+              <div class="flex items-baseline gap-1.5 mt-1.5">
+                <span id="kpi-late" class="font-mono-num text-2xl sm:text-3xl font-bold text-[var(--accent-amber)]">0</span>
                 <span class="text-xs text-[var(--ink-muted)]">คน</span>
               </div>
-              <p id="kpi-late-avg" class="text-[11px] text-[var(--ink-muted)] mt-0.5">เฉลี่ยสาย 0 นาที</p>
+              <p id="kpi-late-avg" class="text-[11px] text-[var(--ink-muted)] mt-1">เฉลี่ยสาย 0 นาที</p>
             </div>
-            <div class="w-11 h-11 pixel-box-sm bg-[var(--accent-amber-bg)] flex items-center justify-center text-xl">⏰</div>
+            <div class="kpi-icon bg-[var(--accent-amber-bg)]">⏰</div>
           </div>
 
-          <div class="pixel-box p-3.5 flex items-center justify-between">
-            <div>
-              <p class="text-xs font-bold text-[var(--ink-muted)]">ลา / ยังไม่ลงเวลา</p>
-              <div class="flex items-baseline gap-1.5 mt-1">
-                <span id="kpi-absent" class="font-pixel text-2xl sm:text-3xl font-bold text-[var(--accent-red)]">0</span>
+          <div class="pixel-box kpi-card p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs font-medium text-[var(--ink-muted)]">ลา / ยังไม่ลงเวลา</p>
+              <div class="flex items-baseline gap-1.5 mt-1.5">
+                <span id="kpi-absent" class="font-mono-num text-2xl sm:text-3xl font-bold text-[var(--accent-red)]">0</span>
                 <span class="text-xs text-[var(--ink-muted)]">คน</span>
               </div>
-              <p id="kpi-leave-note" class="text-[11px] text-[var(--ink-muted)] mt-0.5">ลา 0 · รอลงเวลา 0</p>
+              <p id="kpi-leave-note" class="text-[11px] text-[var(--ink-muted)] mt-1">ลา 0 · รอลงเวลา 0</p>
             </div>
-            <div class="w-11 h-11 pixel-box-sm bg-[var(--accent-red-bg)] flex items-center justify-center text-xl">📌</div>
+            <div class="kpi-icon bg-[var(--accent-red-bg)]">📌</div>
           </div>
 
-          <div class="pixel-box p-3.5 flex items-center justify-between">
-            <div>
-              <p class="text-xs font-bold text-[var(--ink-muted)]">อัตราตรงเวลาวันนี้</p>
-              <div class="flex items-baseline gap-1.5 mt-1">
-                <span id="kpi-ontime-rate" class="font-pixel text-2xl sm:text-3xl font-bold text-[var(--corp-blue)]">0%</span>
+          <div class="pixel-box kpi-card p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-medium text-[var(--ink-muted)]">อัตราตรงเวลาวันนี้</p>
+              <div class="flex items-baseline gap-1.5 mt-1.5">
+                <span id="kpi-ontime-rate" class="font-mono-num text-2xl sm:text-3xl font-bold text-[var(--corp-blue)]">0%</span>
               </div>
-              <div class="pixel-progress-track mt-1.5 w-28 sm:w-32">
-                <div id="kpi-ontime-bar" class="pixel-progress-fill bg-[#10b981]" style="width: 0%"></div>
+              <div class="pixel-progress-track mt-2 w-full max-w-[140px]">
+                <div id="kpi-ontime-bar" class="pixel-progress-fill bg-gradient-to-r from-emerald-500 to-teal-400" style="width: 0%"></div>
               </div>
             </div>
-            <div class="w-11 h-11 pixel-box-sm bg-[var(--corp-blue-soft)] flex items-center justify-center text-xl">⭐</div>
+            <div class="kpi-icon bg-[var(--corp-blue-soft)]">⭐</div>
           </div>
         </section>
 
@@ -733,39 +867,39 @@
         <div id="admin-view-analytics" class="space-y-5">
           <div class="pixel-box p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="font-pixel text-sm sm:text-base font-bold text-[var(--corp-blue)]">ADMIN ANALYTICS · กราฟสถิติการทำงานองค์กร</h2>
+              <h2 class="text-base sm:text-lg font-bold text-[var(--ink)]">กราฟสถิติการทำงานองค์กร</h2>
               <p class="text-xs text-[var(--ink-muted)]">เปรียบเทียบสถิติการเข้า-ออกงาน รายวัน / รายเดือน / รายปี · สัดส่วนสถานะ และสถิติแยกตามแผนก</p>
             </div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <button type="button" data-period="daily" class="period-btn pixel-btn px-3 py-1.5 text-xs bg-[#1e40af] text-white">รายวัน (Daily)</button>
-              <button type="button" data-period="monthly" class="period-btn pixel-btn px-3 py-1.5 text-xs bg-[var(--bg-card)] text-[var(--ink)]">รายเดือน (Monthly)</button>
-              <button type="button" data-period="yearly" class="period-btn pixel-btn px-3 py-1.5 text-xs bg-[var(--bg-card)] text-[var(--ink)]">รายปี (Yearly)</button>
+            <div class="flex items-center gap-1.5 p-1 bg-[var(--bg-subtle)] rounded-xl border border-[var(--border)] flex-wrap">
+              <button type="button" data-period="daily" class="period-btn pixel-btn btn-primary-gradient px-3 py-1.5 text-xs">รายวัน</button>
+              <button type="button" data-period="monthly" class="period-btn pixel-btn px-3 py-1.5 text-xs bg-transparent border-transparent text-[var(--ink-muted)] shadow-none">รายเดือน</button>
+              <button type="button" data-period="yearly" class="period-btn pixel-btn px-3 py-1.5 text-xs bg-transparent border-transparent text-[var(--ink-muted)] shadow-none">รายปี</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div class="pixel-box-sm p-3.5">
-              <p class="text-xs text-[var(--ink-muted)] font-bold">อัตราตรงเวลาเฉลี่ย</p>
-              <p id="stat-ontime-avg" class="font-pixel text-2xl font-bold text-[#10b981] mt-1">0%</p>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+            <div class="pixel-box-sm p-4">
+              <p class="text-xs text-[var(--ink-muted)] font-medium">อัตราตรงเวลาเฉลี่ย</p>
+              <p id="stat-ontime-avg" class="font-mono-num text-2xl font-bold text-[#10b981] mt-1">0%</p>
             </div>
-            <div class="pixel-box-sm p-3.5">
-              <p class="text-xs text-[var(--ink-muted)] font-bold">ชั่วโมงทำงานเฉลี่ย/วัน</p>
-              <p id="stat-avg-hours" class="font-pixel text-2xl font-bold text-[var(--corp-blue)] mt-1">8.4h</p>
+            <div class="pixel-box-sm p-4">
+              <p class="text-xs text-[var(--ink-muted)] font-medium">ชั่วโมงทำงานเฉลี่ย/วัน</p>
+              <p id="stat-avg-hours" class="font-mono-num text-2xl font-bold text-[var(--corp-blue)] mt-1">8.4h</p>
             </div>
-            <div class="pixel-box-sm p-3.5">
-              <p class="text-xs text-[var(--ink-muted)] font-bold">ชั่วโมง OT สะสมรวม</p>
-              <p id="stat-total-ot" class="font-pixel text-2xl font-bold text-[var(--accent-purple)] mt-1">0.0h</p>
+            <div class="pixel-box-sm p-4">
+              <p class="text-xs text-[var(--ink-muted)] font-medium">ชั่วโมง OT สะสมรวม</p>
+              <p id="stat-total-ot" class="font-mono-num text-2xl font-bold text-[var(--accent-purple)] mt-1">0.0h</p>
             </div>
-            <div class="pixel-box-sm p-3.5">
-              <p class="text-xs text-[var(--ink-muted)] font-bold">คะแนนวินัยเวลา (Pulse Score)</p>
-              <p id="stat-pulse-score" class="font-pixel text-2xl font-bold text-[var(--accent-amber)] mt-1">93/100</p>
+            <div class="pixel-box-sm p-4">
+              <p class="text-xs text-[var(--ink-muted)] font-medium">คะแนนวินัยเวลา (Pulse Score)</p>
+              <p id="stat-pulse-score" class="font-mono-num text-2xl font-bold text-[var(--accent-amber)] mt-1">93/100</p>
             </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-8 pixel-box p-4 sm:p-5">
-              <div class="flex items-center justify-between mb-3">
-                <h3 id="chart-att-title" class="font-pixel text-xs sm:text-sm font-bold text-[var(--corp-blue)]">ATTENDANCE TREND · สถิติการเข้า-ออกงานรายวัน</h3>
+            <div class="lg:col-span-8 pixel-box p-5">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <h3 id="chart-att-title" class="text-sm font-bold text-[var(--ink)]">สถิติการเข้า-ออกงานรายวัน</h3>
                 <span id="chart-att-badge" class="pixel-badge bg-[var(--corp-blue-soft)] text-[var(--corp-blue)] text-[10px]">DAILY</span>
               </div>
               <div class="relative h-64">
@@ -773,8 +907,8 @@
               </div>
             </div>
 
-            <div class="lg:col-span-4 pixel-box p-4 sm:p-5">
-              <h3 class="font-pixel text-xs sm:text-sm font-bold text-[var(--corp-blue)] mb-3">STATUS RATIO · ตรงเวลา vs มาสาย vs ขาด/ลา</h3>
+            <div class="lg:col-span-4 pixel-box p-5">
+              <h3 class="text-sm font-bold text-[var(--ink)] mb-4">สัดส่วนสถานะ (ตรงเวลา / สาย / ลา)</h3>
               <div class="relative h-64">
                 <canvas id="chart-punctuality"></canvas>
               </div>
@@ -782,17 +916,17 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-7 pixel-box p-4 sm:p-5">
-              <h3 class="font-pixel text-xs sm:text-sm font-bold text-[var(--corp-blue)] mb-3">DEPARTMENT STATS · สถิติการเข้างานแยกตามแผนก</h3>
+            <div class="lg:col-span-7 pixel-box p-5">
+              <h3 class="text-sm font-bold text-[var(--ink)] mb-4">สถิติการเข้างานแยกตามแผนก</h3>
               <div class="relative h-64">
                 <canvas id="chart-dept"></canvas>
               </div>
             </div>
 
-            <div class="lg:col-span-5 pixel-box p-4 sm:p-5">
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="font-pixel text-xs sm:text-sm font-bold text-[var(--corp-blue)]">🏆 TOP PUNCTUAL STREAK</h3>
-                <span class="text-[11px] text-[var(--ink-muted)]">ตรงเวลาต่อเนื่อง</span>
+            <div class="lg:col-span-5 pixel-box p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-sm font-bold text-[var(--ink)]">🏆 Top Punctual Streak</h3>
+                <span class="text-xs text-[var(--ink-muted)]">ตรงเวลาต่อเนื่อง</span>
               </div>
               <div id="leaderboard-list" class="space-y-2.5"></div>
             </div>
@@ -801,17 +935,17 @@
 
         <!-- ADMIN TAB 2: ALL LOGS & CSV -->
         <div id="admin-view-logs" class="hidden-el space-y-4">
-          <div class="pixel-box p-4 sm:p-5">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[var(--border)] pb-3 mb-4">
+          <div class="pixel-box p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4 mb-4">
               <div>
-                <h2 class="font-pixel text-sm sm:text-base font-bold text-[var(--corp-blue)]">ALL ATTENDANCE LOGS · ประวัติลงเวลาพนักงานทั้งหมด</h2>
+                <h2 class="text-base sm:text-lg font-bold text-[var(--ink)]">ประวัติลงเวลาพนักงานทั้งหมด</h2>
                 <p class="text-xs text-[var(--ink-muted)]">ตรวจสอบสลิป แก้ไขเวลา บันทึกย้อนหลัง หรือส่งออกรายงาน CSV</p>
               </div>
               <div class="flex items-center gap-2 flex-wrap">
-                <button id="btn-open-manual-log" type="button" class="pixel-btn px-3 py-1.5 text-xs bg-[var(--corp-blue-soft)] text-[var(--corp-blue)]">
+                <button id="btn-open-manual-log" type="button" class="pixel-btn px-3.5 py-2 text-xs bg-[var(--corp-blue-soft)] text-[var(--corp-blue)] border-transparent">
                   + บันทึกเวลาย้อนหลัง
                 </button>
-                <button id="btn-export-csv" type="button" class="pixel-btn px-3 py-1.5 text-xs bg-[#10b981] text-white">
+                <button id="btn-export-csv" type="button" class="pixel-btn btn-emerald-gradient px-3.5 py-2 text-xs">
                   ⬇ ส่งออก CSV
                 </button>
               </div>
@@ -834,7 +968,7 @@
               </select>
             </div>
 
-            <div class="overflow-x-auto border-2 border-[var(--border)]">
+            <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
               <table class="pixel-table w-full border-collapse">
                 <thead>
                   <tr>
@@ -842,8 +976,8 @@
                     <th>พนักงาน</th>
                     <th>แผนก / กะงาน</th>
                     <th>โหมด</th>
-                    <th>เข้างาน (Timestamp)</th>
-                    <th>ออกงาน (Timestamp)</th>
+                    <th>เข้างาน</th>
+                    <th>ออกงาน</th>
                     <th>ชั่วโมง / OT</th>
                     <th>สถานะ</th>
                     <th>จัดการ</th>
@@ -852,24 +986,24 @@
                 <tbody id="logs-table-body"></tbody>
               </table>
             </div>
-            <div id="logs-summary-footer" class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]"></div>
+            <div id="logs-summary-footer" class="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]"></div>
           </div>
         </div>
 
         <!-- ADMIN TAB 3: STAFF MANAGEMENT -->
         <div id="admin-view-staff" class="hidden-el space-y-5">
-          <div class="pixel-box p-4 sm:p-5">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[var(--border)] pb-3 mb-4">
+          <div class="pixel-box p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4 mb-4">
               <div>
-                <h2 class="font-pixel text-sm sm:text-base font-bold text-[var(--corp-blue)]">STAFF DIRECTORY &amp; LIVE STATUS · จัดการพนักงาน</h2>
+                <h2 class="text-base sm:text-lg font-bold text-[var(--ink)]">จัดการพนักงาน &amp; สถานะสด</h2>
                 <p class="text-xs text-[var(--ink-muted)]">ดูสถานะสดของพนักงานทุกคน เพิ่มพนักงานใหม่ หรือตรวจสอบประวัติรายบุคคล</p>
               </div>
-              <button id="btn-open-add-staff" type="button" class="pixel-btn px-3 py-1.5 text-xs bg-[#10b981] text-white">
+              <button id="btn-open-add-staff" type="button" class="pixel-btn btn-emerald-gradient px-3.5 py-2 text-xs">
                 + เพิ่มพนักงานใหม่
               </button>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 mb-4">
+            <div class="flex flex-wrap items-center gap-2.5 mb-4">
               <input id="staff-search" type="text" class="pixel-input max-w-xs" placeholder="🔍 ค้นหาชื่อ รหัส หรือตำแหน่ง..." />
               <div id="staff-dept-pills" class="flex items-center gap-1.5 flex-wrap"></div>
             </div>
@@ -877,12 +1011,12 @@
             <div id="staff-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
           </div>
 
-          <div class="pixel-box p-4 sm:p-5">
-            <div class="flex items-center justify-between border-b-2 border-[var(--border)] pb-2.5 mb-3">
-              <h3 class="font-pixel text-xs sm:text-sm font-bold text-[var(--corp-blue)]">LIVE ORGANIZATION FEED · ความเคลื่อนไหวล่าสุดทั้งองค์กร</h3>
-              <span id="feed-count" class="font-mono-num text-xs text-[var(--ink-muted)]">0 รายการ</span>
+          <div class="pixel-box p-5 sm:p-6">
+            <div class="flex items-center justify-between border-b border-[var(--border)] pb-3 mb-3">
+              <h3 class="text-sm sm:text-base font-bold text-[var(--ink)]">ความเคลื่อนไหวล่าสุดทั้งองค์กร</h3>
+              <span id="feed-count" class="pixel-badge bg-[var(--bg-subtle)] text-[var(--ink-muted)] font-mono-num text-[11px]">0 รายการ</span>
             </div>
-            <ul id="recent-feed-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></ul>
+            <ul id="recent-feed-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></ul>
           </div>
         </div>
       </div>
@@ -890,53 +1024,53 @@
 
   </main>
 
-  <footer class="border-t-2 border-[var(--border)] bg-[var(--bg-card)] mt-8 py-3 px-4 text-center text-xs text-[var(--ink-muted)]">
-    <span class="font-pixel text-[11px] text-[var(--corp-blue)]">TIMEPULSE PIXEL HR</span> · Employee Portal &amp; HR Admin Console · GitHub Pages + Google Sheets
+  <footer class="border-t border-[var(--border)] bg-[var(--bg-card)] mt-10 py-4 px-4 text-center text-xs text-[var(--ink-muted)]">
+    <span class="font-bold text-[var(--corp-blue)]">TIMEPULSE HR</span> · Employee Portal &amp; HR Admin Console · เชื่อมต่อฐานข้อมูล Google Sheets
   </footer>
 
   <!-- ==================== MODALS ==================== -->
   <div id="modal-slip" class="modal-backdrop hidden-el" role="dialog" aria-modal="true" aria-labelledby="modal-slip-title">
-    <div class="slip-paper w-full max-w-sm p-5 space-y-3.5">
+    <div class="slip-paper w-full max-w-sm p-6 space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <div id="modal-slip-title" class="font-pixel text-sm font-bold text-[#1e40af]">TIMEPULSE PIXEL HR</div>
-          <div class="text-[11px] font-bold text-[#475569]">สลิปยืนยันการลงเวลา · TIME PUNCH SLIP</div>
+          <div id="modal-slip-title" class="text-base font-extrabold tracking-tight text-[#1e40af]">TIMEPULSE HR</div>
+          <div class="text-[11px] font-medium text-[#64748b]">สลิปยืนยันการลงเวลา · Time Punch Slip</div>
         </div>
-        <button type="button" data-close-modal="modal-slip" class="pixel-btn px-2 py-0.5 text-xs bg-[#eff6ff] text-[#1e40af]">✕</button>
+        <button type="button" data-close-modal="modal-slip" class="pixel-btn w-8 h-8 text-xs bg-[#f1f5f9] text-[#475569] border-transparent rounded-full">✕</button>
       </div>
       <div class="slip-divider"></div>
       <div id="slip-content" class="space-y-2.5 text-xs"></div>
       <div class="slip-divider"></div>
-      <div class="flex flex-col items-center gap-1">
-        <div id="slip-barcode" class="flex items-end justify-center gap-[2px] h-9 w-full overflow-hidden" aria-hidden="true"></div>
-        <div id="slip-code-text" class="font-mono-num text-[10px] text-[#475569]">SLIP-000000</div>
+      <div class="flex flex-col items-center gap-1.5">
+        <div id="slip-barcode" class="flex items-end justify-center gap-[2px] h-9 w-full overflow-hidden opacity-85" aria-hidden="true"></div>
+        <div id="slip-code-text" class="font-mono-num text-[10px] text-[#64748b]">SLIP-000000</div>
       </div>
-      <div class="grid grid-cols-2 gap-2 pt-1">
-        <button id="btn-copy-slip" type="button" class="pixel-btn py-2 text-xs bg-[#eff6ff] text-[#1e40af]">📋 คัดลอกสลิป</button>
-        <button type="button" data-close-modal="modal-slip" class="pixel-btn py-2 text-xs bg-[#10b981] text-white">✔ เสร็จสิ้น</button>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button id="btn-copy-slip" type="button" class="pixel-btn py-2.5 text-xs bg-[#eff6ff] text-[#2563eb] border-transparent">📋 คัดลอกสลิป</button>
+        <button type="button" data-close-modal="modal-slip" class="pixel-btn btn-emerald-gradient py-2.5 text-xs">✔ เสร็จสิ้น</button>
       </div>
     </div>
   </div>
 
   <div id="modal-log" class="modal-backdrop hidden-el" role="dialog" aria-modal="true" aria-labelledby="modal-log-title">
-    <div class="pixel-box w-full max-w-md p-5 space-y-4">
-      <div class="flex items-center justify-between border-b-2 border-[var(--border)] pb-2.5">
-        <h3 id="modal-log-title" class="font-pixel text-sm font-bold text-[var(--corp-blue)]">บันทึก / แก้ไขเวลาลงชื่อ</h3>
-        <button type="button" data-close-modal="modal-log" class="pixel-btn px-2 py-0.5 text-xs bg-[var(--bg-subtle)]">✕</button>
+    <div class="pixel-box w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+        <h3 id="modal-log-title" class="text-base font-bold text-[var(--ink)]">บันทึก / แก้ไขเวลาลงชื่อ</h3>
+        <button type="button" data-close-modal="modal-log" class="pixel-btn w-8 h-8 text-xs bg-[var(--bg-subtle)] border-transparent rounded-full">✕</button>
       </div>
-      <form id="form-manual-log" class="space-y-3">
+      <form id="form-manual-log" class="space-y-3.5">
         <input type="hidden" id="edit-log-id" />
         <div>
-          <label for="ml-emp" class="block text-xs font-bold mb-1">พนักงาน</label>
+          <label for="ml-emp" class="block text-xs font-semibold text-[var(--ink-muted)] mb-1">พนักงาน</label>
           <select id="ml-emp" class="pixel-input" required></select>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="ml-date" class="block text-xs font-bold mb-1">วันที่</label>
+            <label for="ml-date" class="block text-xs font-semibold text-[var(--ink-muted)] mb-1">วันที่</label>
             <input id="ml-date" type="date" class="pixel-input" required />
           </div>
           <div>
-            <label for="ml-mode" class="block text-xs font-bold mb-1">รูปแบบงาน</label>
+            <label for="ml-mode" class="block text-xs font-semibold text-[var(--ink-muted)] mb-1">รูปแบบงาน</label>
             <select id="ml-mode" class="pixel-input">
               <option value="Office">🏢 ออฟฟิศ</option>
               <option value="WFH">🏠 WFH</option>
@@ -947,40 +1081,40 @@
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="ml-in" class="block text-xs font-bold mb-1">เวลาเข้างาน</label>
+            <label for="ml-in" class="block text-xs font-semibold text-[var(--ink-muted)] mb-1">เวลาเข้างาน</label>
             <input id="ml-in" type="time" class="pixel-input" />
           </div>
           <div>
-            <label for="ml-out" class="block text-xs font-bold mb-1">เวลาออกงาน</label>
+            <label for="ml-out" class="block text-xs font-semibold text-[var(--ink-muted)] mb-1">เวลาออกงาน</label>
             <input id="ml-out" type="time" class="pixel-input" />
           </div>
         </div>
         <div>
-          <label for="ml-note" class="block text-xs font-bold mb-1">หมายเหตุ</label>
+          <label for="ml-note" class="block text-xs font-semibold text-[var(--ink-muted)] mb-1">หมายเหตุ</label>
           <input id="ml-note" type="text" class="pixel-input" placeholder="ระบุเหตุผลหรือหมายเหตุ..." />
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" data-close-modal="modal-log" class="pixel-btn px-3 py-1.5 text-xs bg-[var(--bg-subtle)]">ยกเลิก</button>
-          <button type="submit" class="pixel-btn px-4 py-1.5 text-xs bg-[#10b981] text-white">💾 บันทึกข้อมูล</button>
+          <button type="button" data-close-modal="modal-log" class="pixel-btn px-4 py-2 text-xs bg-[var(--bg-subtle)] border-transparent">ยกเลิก</button>
+          <button type="submit" class="pixel-btn btn-emerald-gradient px-4 py-2 text-xs">💾 บันทึกข้อมูล</button>
         </div>
       </form>
     </div>
   </div>
 
   <div id="modal-staff" class="modal-backdrop hidden-el" role="dialog" aria-modal="true" aria-labelledby="modal-staff-title">
-    <div class="pixel-box w-full max-w-md p-5 space-y-4">
-      <div class="flex items-center justify-between border-b-2 border-[var(--border)] pb-2.5">
-        <h3 id="modal-staff-title" class="font-pixel text-sm font-bold text-[var(--corp-blue)]">+ เพิ่มพนักงานใหม่</h3>
-        <button type="button" data-close-modal="modal-staff" class="pixel-btn px-2 py-0.5 text-xs bg-[var(--bg-subtle)]">✕</button>
+    <div class="pixel-box w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+        <h3 id="modal-staff-title" class="text-base font-bold text-[var(--ink)]">+ เพิ่มพนักงานใหม่</h3>
+        <button type="button" data-close-modal="modal-staff" class="pixel-btn w-8 h-8 text-xs bg-[var(--bg-subtle)] border-transparent rounded-full">✕</button>
       </div>
-      <form id="form-add-staff" class="space-y-3">
+      <form id="form-add-staff" class="space-y-3.5">
         <div>
-          <label for="ns-name" class="block text-xs font-bold mb-1">ชื่อ-นามสกุล</label>
-          <input id="ns-name" type="text" class="pixel-input" placeholder="เช่น กิตติภพ พิกเซล" required />
+          <label for="ns-name" class="block text-xs font-semibold text-[var(--ink-muted)] mb-1">ชื่อ-นามสกุล</label>
+          <input id="ns-name" type="text" class="pixel-input" placeholder="เช่น กิตติภพ ใจดี" required />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="ns-dept" class="block text-xs font-bold mb-1">แผนก</label>
+            <label for="ns-dept" class="block text-xs font-semibold text-[var(--ink-muted)] mb-1">แผนก</label>
             <select id="ns-dept" class="pixel-input">
               <option value="IT">IT</option>
               <option value="บัญชี">บัญชี</option>
@@ -989,13 +1123,13 @@
             </select>
           </div>
           <div>
-            <label for="ns-role" class="block text-xs font-bold mb-1">ตำแหน่ง</label>
+            <label for="ns-role" class="block text-xs font-semibold text-[var(--ink-muted)] mb-1">ตำแหน่ง</label>
             <input id="ns-role" type="text" class="pixel-input" placeholder="เช่น System Analyst" required />
           </div>
         </div>
         <div class="grid grid-cols-3 gap-2">
           <div>
-            <label for="ns-shift" class="block text-xs font-bold mb-1">เวลากะงาน</label>
+            <label for="ns-shift" class="block text-xs font-semibold text-[var(--ink-muted)] mb-1">เวลากะงาน</label>
             <select id="ns-shift" class="pixel-input">
               <option value="08:30-17:30">08:30-17:30</option>
               <option value="09:00-18:00" selected>09:00-18:00</option>
@@ -1003,9 +1137,9 @@
             </select>
           </div>
           <div>
-            <label for="ns-shirt" class="block text-xs font-bold mb-1">สีเสื้อ Avatar</label>
+            <label for="ns-shirt" class="block text-xs font-semibold text-[var(--ink-muted)] mb-1">สีประจำตัว</label>
             <select id="ns-shirt" class="pixel-input">
-              <option value="#1e40af">น้ำเงินองค์กร</option>
+              <option value="#2563eb">น้ำเงินองค์กร</option>
               <option value="#10b981">เขียวมรกต</option>
               <option value="#0284c7">ฟ้าสกาย</option>
               <option value="#6366f1">ครามอินดิโก</option>
@@ -1013,7 +1147,7 @@
             </select>
           </div>
           <div>
-            <label for="ns-acc" class="block text-xs font-bold mb-1">ไอเทม</label>
+            <label for="ns-acc" class="block text-xs font-semibold text-[var(--ink-muted)] mb-1">ไอเทม</label>
             <select id="ns-acc" class="pixel-input">
               <option value="glasses">แว่นตา</option>
               <option value="headphones">หูฟัง</option>
@@ -1023,18 +1157,18 @@
           </div>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" data-close-modal="modal-staff" class="pixel-btn px-3 py-1.5 text-xs bg-[var(--bg-subtle)]">ยกเลิก</button>
-          <button type="submit" class="pixel-btn px-4 py-1.5 text-xs bg-[#10b981] text-white">👾 สร้างพนักงาน</button>
+          <button type="button" data-close-modal="modal-staff" class="pixel-btn px-4 py-2 text-xs bg-[var(--bg-subtle)] border-transparent">ยกเลิก</button>
+          <button type="submit" class="pixel-btn btn-emerald-gradient px-4 py-2 text-xs">✨ สร้างพนักงาน</button>
         </div>
       </form>
     </div>
   </div>
 
   <div id="modal-emp-detail" class="modal-backdrop hidden-el" role="dialog" aria-modal="true" aria-labelledby="modal-emp-detail-title">
-    <div class="pixel-box w-full max-w-lg p-5 space-y-4">
-      <div class="flex items-center justify-between border-b-2 border-[var(--border)] pb-2.5">
-        <h3 id="modal-emp-detail-title" class="font-pixel text-sm font-bold text-[var(--corp-blue)]">EMPLOYEE PROFILE</h3>
-        <button type="button" data-close-modal="modal-emp-detail" class="pixel-btn px-2 py-0.5 text-xs bg-[var(--bg-subtle)]">✕</button>
+    <div class="pixel-box w-full max-w-lg p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+        <h3 id="modal-emp-detail-title" class="text-base font-bold text-[var(--ink)]">ข้อมูลพนักงาน</h3>
+        <button type="button" data-close-modal="modal-emp-detail" class="pixel-btn w-8 h-8 text-xs bg-[var(--bg-subtle)] border-transparent rounded-full">✕</button>
       </div>
       <div id="emp-detail-body" class="space-y-4"></div>
     </div>
@@ -1045,39 +1179,32 @@
   <!-- FAB AI Bot Button -->
   <button id="ai-bot-fab" type="button" aria-label="เปิดผู้ช่วย AI Bot แนะนำการใช้งานระบบ" aria-expanded="false" aria-controls="ai-bot-panel" title="ถามข้อมูลระบบกับ TIMEPULSE AI Bot">
     <span class="fab-ping" aria-hidden="true"></span>
-    <svg width="30" height="30" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">
-      <rect x="6" y="1" width="2" height="2" fill="#10b981"/>
-      <rect x="5" y="0" width="4" height="1" fill="#34d399"/>
-      <rect x="2" y="3" width="10" height="8" fill="#f8fafc"/>
-      <rect x="1" y="5" width="1" height="4" fill="#93c5fd"/>
-      <rect x="12" y="5" width="1" height="4" fill="#93c5fd"/>
-      <rect x="3" y="4" width="8" height="5" fill="#0f172a"/>
-      <rect x="4" y="6" width="2" height="2" fill="#10b981"/>
-      <rect x="8" y="6" width="2" height="2" fill="#10b981"/>
-      <rect x="5" y="10" width="4" height="1" fill="#1e40af"/>
-      <rect x="4" y="11" width="6" height="2" fill="#60a5fa"/>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      <path d="M9.5 9h.01M14.5 9h.01"/>
+      <path d="M9.5 13a3.5 3.5 0 0 0 5 0"/>
     </svg>
   </button>
 
   <aside id="ai-bot-panel" class="hidden-el" role="dialog" aria-label="TIMEPULSE AI Bot ผู้ช่วยข้อมูลเว็บไซต์">
-    <div class="bg-[#1e40af] text-white px-3.5 py-2.5 flex items-center justify-between gap-2 border-b-2 border-[var(--border)]">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="status-dot bg-[#10b981] border-white blink-dot shrink-0"></span>
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="status-dot bg-[#34d399] blink-dot shrink-0"></span>
         <div class="leading-tight truncate">
-          <div class="font-pixel text-xs font-bold tracking-wide">PULSE AI BOT</div>
-          <div class="text-[10px] text-blue-100">ผู้ช่วยแนะนำข้อมูลระบบ TimePulse HR</div>
+          <div class="text-sm font-bold tracking-tight">Pulse AI Assistant</div>
+          <div class="text-[11px] text-blue-100">ผู้ช่วยแนะนำข้อมูลระบบ TimePulse HR</div>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="ai-bot-clear" type="button" class="pixel-btn px-2 py-0.5 text-[10px] bg-white/15 text-white border-white/60" title="ล้างประวัติแชท">ล้าง</button>
-        <button id="ai-bot-close" type="button" class="pixel-btn px-2 py-0.5 text-xs bg-white text-[#1e40af] border-white" aria-label="ปิดหน้าต่างแชท">✕</button>
+        <button id="ai-bot-clear" type="button" class="pixel-btn px-2.5 py-1 text-[11px] bg-white/15 hover:bg-white/25 text-white border-white/25 rounded-lg" title="ล้างประวัติแชท">ล้าง</button>
+        <button id="ai-bot-close" type="button" class="pixel-btn w-7 h-7 text-xs bg-white/20 hover:bg-white/30 text-white border-transparent rounded-full" aria-label="ปิดหน้าต่างแชท">✕</button>
       </div>
     </div>
 
-    <div id="ai-bot-messages" class="flex-1 overflow-y-auto p-3 flex flex-col gap-2.5 bg-[var(--bg-card)] min-h-[210px]"></div>
+    <div id="ai-bot-messages" class="flex-1 overflow-y-auto p-3.5 flex flex-col gap-2.5 bg-[var(--bg-card)] min-h-[220px]"></div>
 
-    <div class="border-t-2 border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-2">
-      <div class="text-[10px] font-bold text-[var(--ink-muted)] mb-1.5">คำถามยอดนิยม (คลิกเพื่อถามทันที):</div>
+    <div class="border-t border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2.5">
+      <div class="text-[11px] font-medium text-[var(--ink-muted)] mb-2">คำถามยอดนิยม:</div>
       <div id="ai-bot-chips" class="flex flex-wrap gap-1.5">
         <button type="button" class="ai-chip" data-ai-q="เว็บนี้ทำอะไรได้บ้าง?">📌 ภาพรวมระบบ</button>
         <button type="button" class="ai-chip" data-ai-q="วิธีลงเวลาเข้า-ออกงาน">⏱ วิธีลงเวลา</button>
@@ -1087,9 +1214,9 @@
       </div>
     </div>
 
-    <form id="ai-bot-form" class="border-t-2 border-[var(--border)] bg-[var(--bg-card)] p-2.5 flex items-center gap-2">
-      <input id="ai-bot-input" type="text" class="pixel-input text-xs py-1.5" placeholder="พิมพ์คำถามเกี่ยวกับระบบ..." autocomplete="off" />
-      <button type="submit" class="pixel-btn px-3 py-1.5 text-xs bg-[#10b981] text-white shrink-0">ส่ง</button>
+    <form id="ai-bot-form" class="border-t border-[var(--border)] bg-[var(--bg-card)] p-3 flex items-center gap-2">
+      <input id="ai-bot-input" type="text" class="pixel-input text-xs py-2 rounded-full" placeholder="พิมพ์คำถามเกี่ยวกับระบบ..." autocomplete="off" />
+      <button type="submit" class="pixel-btn btn-emerald-gradient px-4 py-2 text-xs rounded-full shrink-0">ส่ง</button>
     </form>
   </aside>
 
@@ -1118,7 +1245,7 @@
         return `${d} ${months[(m || 1) - 1]} ${y + 543}`;
       }
 
-      // ==================== 8-BIT AUDIO SYNTHESIZER ====================
+      // ==================== MODERN UI AUDIO CHIMES ====================
       let audioCtx = null;
       let sfxEnabled = true;
 
@@ -1133,78 +1260,60 @@
           if (audioCtx.state === 'suspended') audioCtx.resume();
           const now = audioCtx.currentTime;
 
-          const playTone = (freq, start, dur, wave = 'square', gainVal = 0.055) => {
+          const playTone = (freq, start, dur, wave = 'sine', gainVal = 0.045) => {
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.type = wave;
             osc.frequency.setValueAtTime(freq, start);
-            gain.gain.setValueAtTime(gainVal, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(gainVal, start + 0.015);
             gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
             osc.connect(gain);
             gain.connect(audioCtx.destination);
             osc.start(start);
-            osc.stop(start + dur);
+            osc.stop(start + dur + 0.02);
           };
 
           if (type === 'punch_in') {
-            playTone(180, now, 0.05, 'sawtooth', 0.07);
-            playTone(587.33, now + 0.06, 0.08);
-            playTone(880.0, now + 0.14, 0.16);
+            playTone(523.25, now, 0.14, 'sine', 0.05);
+            playTone(659.25, now + 0.07, 0.16, 'sine', 0.05);
+            playTone(783.99, now + 0.14, 0.28, 'sine', 0.055);
           } else if (type === 'punch_out') {
-            playTone(180, now, 0.05, 'sawtooth', 0.07);
-            playTone(783.99, now + 0.06, 0.08);
-            playTone(523.25, now + 0.14, 0.16);
+            playTone(659.25, now, 0.14, 'sine', 0.05);
+            playTone(523.25, now + 0.09, 0.28, 'sine', 0.05);
           } else if (type === 'click') {
-            playTone(460, now, 0.035, 'square', 0.03);
+            playTone(620, now, 0.045, 'sine', 0.025);
           } else if (type === 'warn') {
-            playTone(260, now, 0.1, 'sawtooth', 0.05);
-            playTone(210, now + 0.1, 0.14, 'sawtooth', 0.05);
+            playTone(340, now, 0.14, 'triangle', 0.04);
+            playTone(280, now + 0.12, 0.2, 'triangle', 0.04);
           }
         } catch (_) {}
       }
 
-      // ==================== PIXEL AVATAR SVG ====================
+      // ==================== MODERN VECTOR AVATAR SVG ====================
       function renderPixelAvatarSVG(emp, size = 48) {
-        const skin = emp.skin || '#fcd5b5';
-        const hair = emp.hair || '#1e293b';
-        const shirt = emp.shirt || '#1e40af';
-        const acc = emp.acc || 'none';
-
-        let accSvg = '';
-        if (acc === 'glasses') {
-          accSvg = `
-            <rect x="3" y="5" width="2" height="1" fill="#0f172a"/>
-            <rect x="7" y="5" width="2" height="1" fill="#0f172a"/>
-            <rect x="5" y="5" width="2" height="1" fill="#334155"/>
-            <rect x="3" y="5" width="1" height="1" fill="#38bdf8" opacity="0.75"/>
-            <rect x="7" y="5" width="1" height="1" fill="#38bdf8" opacity="0.75"/>
-          `;
-        } else if (acc === 'headphones') {
-          accSvg = `
-            <rect x="2" y="2" width="8" height="1" fill="#10b981"/>
-            <rect x="1" y="4" width="1" height="3" fill="#10b981"/>
-            <rect x="10" y="4" width="1" height="3" fill="#10b981"/>
-          `;
-        } else if (acc === 'tie') {
-          accSvg = `
-            <rect x="5" y="9" width="2" height="1" fill="#f8fafc"/>
-            <rect x="5" y="10" width="2" height="2" fill="#10b981"/>
-          `;
-        }
+        const name = String(emp.name || 'E').trim();
+        const initials = name
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map(p => p.charAt(0).toUpperCase())
+          .join('') || String(emp.id || 'U').slice(-2);
+        const accent = emp.shirt || '#2563eb';
+        const idNum = String(emp.id || '1').replace(/\D/g, '') || '1';
+        const gradId = `av-${idNum}-${size}`;
 
         return `
-          <svg width="${size}" height="${size}" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
-            <rect width="12" height="12" fill="transparent"/>
-            <rect x="3" y="2" width="6" height="2" fill="${hair}"/>
-            <rect x="2" y="3" width="1" height="3" fill="${hair}"/>
-            <rect x="9" y="3" width="1" height="3" fill="${hair}"/>
-            <rect x="3" y="4" width="6" height="4" fill="${skin}"/>
-            <rect x="4" y="5" width="1" height="1" fill="#0f172a"/>
-            <rect x="7" y="5" width="1" height="1" fill="#0f172a"/>
-            <rect x="5" y="7" width="2" height="1" fill="#c27c5e"/>
-            <rect x="2" y="8" width="8" height="4" fill="${shirt}"/>
-            <rect x="5" y="8" width="2" height="1" fill="${skin}"/>
-            ${accSvg}
+          <svg width="${size}" height="${size}" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:block;border-radius:12px;">
+            <defs>
+              <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="${accent}"/>
+                <stop offset="100%" stop-color="#0f172a" stop-opacity="0.92"/>
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="12" fill="url(#${gradId})"/>
+            <circle cx="38" cy="10" r="14" fill="rgba(255,255,255,0.12)"/>
+            <text x="24" y="29.5" text-anchor="middle" fill="#ffffff" font-family="'Plus Jakarta Sans','IBM Plex Sans Thai',sans-serif" font-size="16" font-weight="700" letter-spacing="0.02em">${escapeHTML(initials)}</text>
           </svg>
         `;
       }
@@ -1408,218 +1517,24 @@
         }, 3200);
       }
 
-      // ==================== PIXEL ART ANIMATION CANVAS ====================
-      let animFrameId = null;
-      const stageWalkers = [
-        { x: 18, dir: 1, speed: 0.35, shirt: '#1e40af', hair: '#1e293b', phase: 0, state: 'walk', pauseTimer: 0, label: 'EMP-001', action: 'IN' },
-        { x: 96, dir: 1, speed: 0.28, shirt: '#10b981', hair: '#3b2416', phase: 2, state: 'walk', pauseTimer: 0, label: 'EMP-004', action: 'IN' }
-      ];
-      let punchFlashTimer = 0;
-      let punchPopupText = '';
-      let punchPopupColor = '#10b981';
-      let doorOpenAmount = 0;
-
+      // ==================== MODERN HERO FEEDBACK ====================
       function triggerPixelPunchAnimation(emp, actionType, timeStr) {
-        stageWalkers.push({
-          x: actionType === 'OUT' ? 235 : 8,
-          dir: actionType === 'OUT' ? -1 : 1,
-          speed: 0.72,
-          shirt: emp.shirt || '#1e40af',
-          hair: emp.hair || '#1e293b',
-          phase: 0,
-          state: 'walk',
-          pauseTimer: 0,
-          label: emp.id,
-          action: actionType,
-          special: true
-        });
-        if (stageWalkers.length > 5) stageWalkers.shift();
         const statusEl = document.getElementById('stage-status-text');
         if (statusEl) {
           statusEl.textContent = actionType === 'IN'
-            ? `${emp.id} ${emp.name} ตอกบัตรเข้างานสำเร็จ (${timeStr})`
-            : `${emp.id} ${emp.name} ตอกบัตรออกงานสำเร็จ (${timeStr})`;
+            ? `✓ ${emp.id} ${emp.name} ลงเวลาเข้างานสำเร็จ (${timeStr})`
+            : `✓ ${emp.id} ${emp.name} ลงเวลาออกงานสำเร็จ (${timeStr})`;
+        }
+        const hero = document.getElementById('modern-hero-card');
+        if (hero) {
+          hero.classList.remove('hero-punch-flash');
+          void hero.offsetWidth;
+          hero.classList.add('hero-punch-flash');
         }
       }
 
       function initPixelStage() {
-        const canvas = document.getElementById('pixel-stage');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        const W = 320;
-        const H = 88;
-        canvas.width = W;
-        canvas.height = H;
-
-        if (animFrameId) cancelAnimationFrame(animFrameId);
-
-        function drawPixelChar(x, y, shirt, hair, phase, facingRight) {
-          const px = Math.round(x);
-          const py = Math.round(y);
-          const step = Math.floor(phase) % 2;
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
-          ctx.fillRect(px + 1, py + 15, 8, 2);
-          ctx.fillStyle = '#1e293b';
-          ctx.fillRect(px + 2, py + 11, 2, step === 0 ? 5 : 4);
-          ctx.fillRect(px + 6, py + 11, 2, step === 1 ? 5 : 4);
-          ctx.fillStyle = shirt;
-          ctx.fillRect(px + 2, py + 6, 6, 5);
-          ctx.fillStyle = '#f8fafc';
-          ctx.fillRect(px + 4, py + 6, 2, 2);
-          ctx.fillStyle = '#fcd5b5';
-          ctx.fillRect(px + 2, py + 1, 6, 5);
-          ctx.fillStyle = hair;
-          ctx.fillRect(px + 2, py, 6, 2);
-          ctx.fillRect(facingRight ? px + 2 : px + 7, py + 1, 1, 3);
-          ctx.fillStyle = '#0f172a';
-          ctx.fillRect(facingRight ? px + 6 : px + 3, py + 3, 1, 1);
-          ctx.fillStyle = shirt;
-          ctx.fillRect(facingRight ? px + 7 : px + 1, py + 7 + step, 2, 3);
-        }
-
-        function renderFrame() {
-          const isDark = document.body.classList.contains('crt-dark');
-          const now = new Date();
-          const sec = now.getSeconds();
-          const min = now.getMinutes();
-
-          ctx.fillStyle = isDark ? '#0f172a' : '#dbeafe';
-          ctx.fillRect(0, 0, W, H);
-
-          ctx.fillStyle = isDark ? '#334155' : '#ffffff';
-          const cloudShift = (Date.now() * 0.008) % (W + 40);
-          ctx.fillRect(Math.round((cloudShift + 10) % W), 10, 18, 5);
-          ctx.fillRect(Math.round((cloudShift + 14) % W), 7, 10, 4);
-          ctx.fillRect(Math.round((cloudShift + 120) % W), 14, 14, 4);
-
-          ctx.fillStyle = isDark ? '#1e293b' : '#bfdbfe';
-          ctx.fillRect(10, 32, 24, 34);
-          ctx.fillRect(40, 24, 28, 42);
-          ctx.fillRect(76, 38, 22, 28);
-          ctx.fillRect(108, 28, 30, 38);
-
-          ctx.fillStyle = isDark ? '#1e293b' : '#e2e8f0';
-          ctx.fillRect(0, 66, W, 22);
-          ctx.fillStyle = isDark ? '#334155' : '#cbd5e1';
-          ctx.fillRect(0, 66, W, 2);
-          for (let gx = 0; gx < W; gx += 16) ctx.fillRect(gx, 74, 8, 1);
-
-          [138, 294].forEach(px => {
-            ctx.fillStyle = '#9a3412';
-            ctx.fillRect(px, 59, 8, 7);
-            ctx.fillStyle = '#10b981';
-            ctx.fillRect(px - 1, 52, 10, 7);
-            ctx.fillStyle = '#34d399';
-            ctx.fillRect(px + 1, 50, 6, 4);
-          });
-
-          ctx.fillStyle = isDark ? '#1e3a8a' : '#f8fafc';
-          ctx.fillRect(198, 12, 110, 54);
-          ctx.fillStyle = '#1e40af';
-          ctx.fillRect(196, 10, 114, 5);
-          ctx.fillRect(196, 10, 3, 56);
-          ctx.fillRect(307, 10, 3, 56);
-
-          ctx.fillStyle = '#1e40af';
-          ctx.fillRect(210, 17, 86, 10);
-          ctx.fillStyle = '#10b981';
-          ctx.fillRect(212, 19, 4, 6);
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 6px monospace';
-          ctx.fillText('TIMEPULSE HQ', 220, 24);
-
-          for (let wx = 206; wx <= 286; wx += 18) {
-            ctx.fillStyle = isDark ? '#38bdf8' : '#93c5fd';
-            ctx.fillRect(wx, 30, 12, 9);
-            ctx.fillStyle = '#1e40af';
-            ctx.fillRect(wx, 38, 12, 1);
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(wx + 2, 32, 2, 4);
-          }
-
-          ctx.fillStyle = '#0f172a';
-          ctx.fillRect(226, 43, 32, 23);
-          const slide = Math.round(doorOpenAmount * 11);
-          ctx.fillStyle = '#60a5fa';
-          ctx.fillRect(227, 44, Math.max(2, 14 - slide), 21);
-          ctx.fillRect(243 + slide, 44, Math.max(2, 14 - slide), 21);
-          ctx.fillStyle = '#1e40af';
-          ctx.fillRect(225, 42, 34, 2);
-
-          ctx.fillStyle = '#334155';
-          ctx.fillRect(167, 50, 8, 16);
-          ctx.fillStyle = '#1e40af';
-          ctx.fillRect(162, 63, 18, 3);
-          ctx.fillRect(156, 26, 30, 26);
-          ctx.fillStyle = '#f8fafc';
-          ctx.fillRect(158, 28, 26, 22);
-          ctx.fillStyle = '#dbeafe';
-          ctx.fillRect(163, 30, 16, 14);
-          ctx.fillStyle = '#1e40af';
-          const minAngle = (min / 60) * Math.PI * 2 - Math.PI / 2;
-          ctx.fillRect(171 + Math.round(Math.cos(minAngle) * 4), 37 + Math.round(Math.sin(minAngle) * 4), 2, 2);
-          ctx.fillRect(171, 37, 2, 2);
-          const secAngle = (sec / 60) * Math.PI * 2 - Math.PI / 2;
-          ctx.fillStyle = '#10b981';
-          ctx.fillRect(171 + Math.round(Math.cos(secAngle) * 5), 37 + Math.round(Math.sin(secAngle) * 5), 1, 1);
-          ctx.fillStyle = '#0f172a';
-          ctx.fillRect(163, 46, 16, 2);
-          ctx.fillStyle = punchFlashTimer > 0 ? '#10b981' : (sec % 2 === 0 ? '#10b981' : '#94a3b8');
-          ctx.fillRect(181, 30, 2, 2);
-
-          if (punchFlashTimer > 0) {
-            ctx.fillStyle = '#fef08a';
-            ctx.fillRect(166, 44, 10, 4);
-            ctx.fillStyle = punchPopupColor;
-            ctx.font = 'bold 7px monospace';
-            ctx.fillText(punchPopupText || 'PUNCH! OK', 148, 22 - Math.round((30 - punchFlashTimer) * 0.25));
-            punchFlashTimer--;
-          }
-
-          let nearDoor = false;
-          for (let i = stageWalkers.length - 1; i >= 0; i--) {
-            const w = stageWalkers[i];
-            if (w.state === 'walk') {
-              w.x += w.dir * w.speed;
-              w.phase += 0.12;
-              if (w.dir === 1 && w.x >= 149 && w.x <= 152 && !w.punched) {
-                w.state = 'punch';
-                w.pauseTimer = 28;
-                w.punched = true;
-                punchFlashTimer = 30;
-                punchPopupText = w.special ? `IN ${w.label}` : 'PUNCH! OK';
-                punchPopupColor = '#10b981';
-              } else if (w.dir === -1 && w.x <= 183 && w.x >= 180 && !w.punched) {
-                w.state = 'punch';
-                w.pauseTimer = 28;
-                w.punched = true;
-                punchFlashTimer = 30;
-                punchPopupText = w.special ? `OUT ${w.label}` : 'BYE!';
-                punchPopupColor = '#1e40af';
-              }
-            } else if (w.state === 'punch') {
-              w.pauseTimer--;
-              if (w.pauseTimer <= 0) w.state = 'walk';
-            }
-
-            if (w.x > 212 && w.x < 260) nearDoor = true;
-            drawPixelChar(w.x, 51, w.shirt, w.hair, w.phase, w.dir === 1);
-
-            if (w.dir === 1 && w.x > 240) {
-              if (w.special) stageWalkers.splice(i, 1);
-              else { w.x = -12; w.punched = false; }
-            } else if (w.dir === -1 && w.x < -14) {
-              stageWalkers.splice(i, 1);
-            }
-          }
-
-          if (nearDoor && doorOpenAmount < 1) doorOpenAmount = Math.min(1, doorOpenAmount + 0.08);
-          else if (!nearDoor && doorOpenAmount > 0) doorOpenAmount = Math.max(0, doorOpenAmount - 0.06);
-
-          animFrameId = requestAnimationFrame(renderFrame);
-        }
-
-        renderFrame();
+        // Replaced retro pixel canvas with modern CSS hero banner.
       }
 
       // ==================== LIVE CLOCK ====================
@@ -1628,7 +1543,10 @@
         const hh = String(now.getHours()).padStart(2, '0');
         const mm = String(now.getMinutes()).padStart(2, '0');
         const ss = String(now.getSeconds()).padStart(2, '0');
-        document.getElementById('live-clock').textContent = `${hh}:${mm}:${ss}`;
+        const timeText = `${hh}:${mm}:${ss}`;
+        document.getElementById('live-clock').textContent = timeText;
+        const heroClock = document.getElementById('hero-live-clock');
+        if (heroClock) heroClock.textContent = timeText;
 
         const days = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
         const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -1819,7 +1737,7 @@
         let deptOnTimePct, deptHoursAvg;
 
         if (analyticsPeriod === 'daily') {
-          titleText = 'ATTENDANCE TREND · สถิติการเข้า-ออกงานรายวัน (5 วันล่าสุด)';
+          titleText = 'สถิติการเข้า-ออกงานรายวัน (5 วันล่าสุด)';
           badgeText = 'DAILY';
           attLabels = ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัสฯ', 'วันนี้'];
           onTimeSeries = [0, 0, 0, 0, todayOnTime];
@@ -1831,7 +1749,7 @@
           });
           deptHoursAvg = [0, 0, 0, 0];
         } else if (analyticsPeriod === 'monthly') {
-          titleText = 'ATTENDANCE TREND · สถิติการเข้า-ออกงานรายเดือน (4 สัปดาห์)';
+          titleText = 'สถิติการเข้า-ออกงานรายเดือน (4 สัปดาห์)';
           badgeText = 'MONTHLY';
           attLabels = ['สัปดาห์ 1', 'สัปดาห์ 2', 'สัปดาห์ 3', 'สัปดาห์ 4'];
           onTimeSeries = [0, 0, 0, todayOnTime];
@@ -1843,7 +1761,7 @@
           });
           deptHoursAvg = [0, 0, 0, 0];
         } else {
-          titleText = 'ATTENDANCE TREND · สถิติการเข้า-ออกงานรายปี (ม.ค. - ธ.ค.)';
+          titleText = 'สถิติการเข้า-ออกงานรายปี (ม.ค. - ธ.ค.)';
           badgeText = 'YEARLY';
           attLabels = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
           onTimeSeries = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, todayOnTime];
@@ -1883,18 +1801,18 @@
           data: {
             labels: attLabels,
             datasets: [
-              { label: 'เข้างานปกติ (ตรงเวลา)', data: onTimeSeries, backgroundColor: '#10b981', borderColor: '#1e3a8a', borderWidth: 2 },
-              { label: 'มาสาย', data: lateSeries, backgroundColor: '#f59e0b', borderColor: '#1e3a8a', borderWidth: 2 },
-              { label: 'ขาด / ลา', data: leaveSeries, backgroundColor: '#ef4444', borderColor: '#1e3a8a', borderWidth: 2 }
+              { label: 'เข้างานปกติ (ตรงเวลา)', data: onTimeSeries, backgroundColor: '#10b981', borderRadius: 6, borderSkipped: false },
+              { label: 'มาสาย', data: lateSeries, backgroundColor: '#f59e0b', borderRadius: 6, borderSkipped: false },
+              { label: 'ขาด / ลา', data: leaveSeries, backgroundColor: '#ef4444', borderRadius: 6, borderSkipped: false }
             ]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { labels: { color: textColor, font: { family: 'IBM Plex Sans Thai', weight: '600' } } } },
+            plugins: { legend: { labels: { color: textColor, usePointStyle: true, pointStyle: 'circle', font: { family: 'IBM Plex Sans Thai', weight: '600' } } } },
             scales: {
-              x: { stacked: true, ticks: { color: textColor }, grid: { color: gridColor } },
-              y: { stacked: true, beginAtZero: true, ticks: { color: textColor }, grid: { color: gridColor } }
+              x: { stacked: true, ticks: { color: textColor }, grid: { display: false }, border: { display: false } },
+              y: { stacked: true, beginAtZero: true, ticks: { color: textColor }, grid: { color: gridColor }, border: { display: false } }
             }
           }
         });
@@ -1907,15 +1825,16 @@
             datasets: [{
               data: [todayOnTime, todayLate, todayLeave],
               backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
-              borderColor: isDark ? '#111c33' : '#ffffff',
-              borderWidth: 3
+              borderColor: isDark ? '#111b2e' : '#ffffff',
+              borderWidth: 3,
+              hoverOffset: 6
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            cutout: '56%',
-            plugins: { legend: { position: 'bottom', labels: { color: textColor, font: { family: 'IBM Plex Sans Thai', weight: '600' } } } }
+            cutout: '66%',
+            plugins: { legend: { position: 'bottom', labels: { color: textColor, usePointStyle: true, pointStyle: 'circle', padding: 16, font: { family: 'IBM Plex Sans Thai', weight: '600' } } } }
           }
         });
 
@@ -1925,18 +1844,18 @@
           data: {
             labels: DEPARTMENTS,
             datasets: [
-              { label: 'อัตราตรงเวลา (%)', data: deptOnTimePct, backgroundColor: '#1e40af', borderColor: '#0f172a', borderWidth: 2, yAxisID: 'y' },
-              { label: 'ชั่วโมงทำงานเฉลี่ย/วัน', data: deptHoursAvg, backgroundColor: '#10b981', borderColor: '#0f172a', borderWidth: 2, yAxisID: 'y1' }
+              { label: 'อัตราตรงเวลา (%)', data: deptOnTimePct, backgroundColor: '#2563eb', borderRadius: 6, yAxisID: 'y' },
+              { label: 'ชั่วโมงทำงานเฉลี่ย/วัน', data: deptHoursAvg, backgroundColor: '#10b981', borderRadius: 6, yAxisID: 'y1' }
             ]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { labels: { color: textColor, font: { family: 'IBM Plex Sans Thai', weight: '600' } } } },
+            plugins: { legend: { labels: { color: textColor, usePointStyle: true, pointStyle: 'circle', font: { family: 'IBM Plex Sans Thai', weight: '600' } } } },
             scales: {
-              x: { ticks: { color: textColor, font: { weight: '700' } }, grid: { color: gridColor } },
-              y: { type: 'linear', position: 'left', min: 0, max: 100, ticks: { color: textColor, callback: v => v + '%' }, grid: { color: gridColor } },
-              y1: { type: 'linear', position: 'right', min: 0, max: 12, ticks: { color: textColor, callback: v => v + 'h' }, grid: { drawOnChartArea: false } }
+              x: { ticks: { color: textColor, font: { weight: '600' } }, grid: { display: false }, border: { display: false } },
+              y: { type: 'linear', position: 'left', min: 0, max: 100, ticks: { color: textColor, callback: v => v + '%' }, grid: { color: gridColor }, border: { display: false } },
+              y1: { type: 'linear', position: 'right', min: 0, max: 12, ticks: { color: textColor, callback: v => v + 'h' }, grid: { drawOnChartArea: false }, border: { display: false } }
             }
           }
         });
@@ -1946,21 +1865,21 @@
         document.getElementById('leaderboard-list').innerHTML = sorted.length === 0
           ? `<div class="text-xs text-[var(--ink-muted)] py-6 text-center">ยังไม่มีข้อมูลพนักงาน</div>`
           : sorted.map((emp, idx) => `
-          <div class="pixel-box-sm p-2.5 bg-[var(--bg-subtle)] flex items-center gap-3">
-            <span class="font-pixel text-sm w-6 text-center shrink-0">${medals[idx]}</span>
-            <div class="w-9 h-9 pixel-box-sm bg-[var(--bg-card)] flex items-center justify-center shrink-0">
-              ${renderPixelAvatarSVG(emp, 30)}
+          <div class="p-3 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border)] flex items-center gap-3 transition hover:border-[var(--border-strong)]">
+            <span class="text-sm font-bold w-6 text-center shrink-0">${medals[idx]}</span>
+            <div class="w-9 h-9 rounded-xl overflow-hidden shrink-0 shadow-sm">
+              ${renderPixelAvatarSVG(emp, 36)}
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-xs truncate">${escapeHTML(emp.name)} <span class="text-[10px] text-[var(--ink-muted)]">(${escapeHTML(emp.dept)})</span></span>
-                <span class="font-mono-num text-xs font-bold text-[#10b981] shrink-0">🔥 ${emp.streak} วัน</span>
+                <span class="font-semibold text-xs truncate">${escapeHTML(emp.name)} <span class="text-[11px] font-normal text-[var(--ink-muted)]">(${escapeHTML(emp.dept)})</span></span>
+                <span class="font-mono-num text-xs font-semibold text-[#10b981] shrink-0">🔥 ${emp.streak} วัน</span>
               </div>
-              <div class="flex items-center gap-2 mt-1">
-                <div class="pixel-progress-track flex-1 h-2.5">
-                  <div class="pixel-progress-fill bg-[#1e40af]" style="width: ${emp.onTimePct}%"></div>
+              <div class="flex items-center gap-2 mt-1.5">
+                <div class="pixel-progress-track flex-1 h-2">
+                  <div class="pixel-progress-fill bg-gradient-to-r from-blue-600 to-indigo-500" style="width: ${emp.onTimePct}%"></div>
                 </div>
-                <span class="font-mono-num text-[10px] text-[var(--ink-muted)]">${emp.onTimePct}%</span>
+                <span class="font-mono-num text-[11px] text-[var(--ink-muted)]">${emp.onTimePct}%</span>
               </div>
             </div>
           </div>
@@ -2034,31 +1953,31 @@
 
           return `
             <tr>
-              <td class="font-mono-num text-xs whitespace-nowrap">${escapeHTML(log.date)}</td>
+              <td class="font-mono-num text-xs whitespace-nowrap text-[var(--ink-muted)]">${escapeHTML(log.date)}</td>
               <td>
-                <div class="flex items-center gap-2">
-                  <div class="w-8 h-8 pixel-box-sm bg-[var(--bg-subtle)] flex items-center justify-center shrink-0">
-                    ${renderPixelAvatarSVG(emp, 26)}
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-lg overflow-hidden shrink-0 shadow-sm">
+                    ${renderPixelAvatarSVG(emp, 32)}
                   </div>
                   <div>
-                    <div class="font-bold text-xs">${escapeHTML(emp.name)}</div>
-                    <div class="font-mono-num text-[10px] text-[var(--corp-blue)] font-bold">${escapeHTML(emp.id)}</div>
+                    <div class="font-semibold text-xs text-[var(--ink)]">${escapeHTML(emp.name)}</div>
+                    <div class="font-mono-num text-[10px] text-[var(--corp-blue)] font-semibold">${escapeHTML(emp.id)}</div>
                   </div>
                 </div>
               </td>
               <td class="text-xs whitespace-nowrap">
-                <div class="font-bold">${escapeHTML(emp.dept)}</div>
+                <div class="font-semibold">${escapeHTML(emp.dept)}</div>
                 <div class="font-mono-num text-[10px] text-[var(--ink-muted)]">${escapeHTML(emp.shiftStart)}-${escapeHTML(emp.shiftEnd)}</div>
               </td>
               <td class="text-xs whitespace-nowrap">${getModeLabel(log.mode)}</td>
-              <td class="font-mono-num text-xs font-bold">${escapeHTML(log.checkIn || '-')}</td>
-              <td class="font-mono-num text-xs font-bold">${escapeHTML(log.checkOut || '-')}</td>
+              <td class="font-mono-num text-xs font-semibold">${escapeHTML(log.checkIn || '-')}</td>
+              <td class="font-mono-num text-xs font-semibold">${escapeHTML(log.checkOut || '-')}</td>
               <td class="whitespace-nowrap">${hrsText}</td>
               <td>${getStatusBadgeHTML(log, emp)}</td>
               <td class="whitespace-nowrap">
-                <div class="flex items-center gap-1">
-                  ${log.checkIn ? `<button type="button" data-show-slip="${escapeHTML(log.id)}" class="pixel-btn px-2 py-1 text-[11px] bg-[var(--corp-blue-soft)] text-[var(--corp-blue)]">🧾 สลิป</button>` : ''}
-                  <button type="button" data-edit-log="${escapeHTML(log.id)}" class="pixel-btn px-2 py-1 text-[11px] bg-[var(--bg-subtle)] text-[var(--ink)]">✏️</button>
+                <div class="flex items-center gap-1.5">
+                  ${log.checkIn ? `<button type="button" data-show-slip="${escapeHTML(log.id)}" class="pixel-btn px-2.5 py-1 text-[11px] bg-[var(--corp-blue-soft)] text-[var(--corp-blue)] border-transparent">🧾 สลิป</button>` : ''}
+                  <button type="button" data-edit-log="${escapeHTML(log.id)}" class="pixel-btn px-2 py-1 text-[11px] bg-[var(--bg-subtle)] text-[var(--ink)] border-transparent">✏️</button>
                 </div>
               </td>
             </tr>
@@ -2075,8 +1994,8 @@
         const depts = ['all', ...new Set([...DEPARTMENTS, ...state.employees.map(e => e.dept)])];
         document.getElementById('staff-dept-pills').innerHTML = depts.map(d => {
           const active = staffDeptFilter === d;
-          const cls = active ? 'bg-[#1e40af] text-white' : 'bg-[var(--bg-card)] text-[var(--ink)]';
-          return `<button type="button" data-staff-dept="${escapeHTML(d)}" class="pixel-btn px-2.5 py-1 text-xs ${cls}">${d === 'all' ? 'ทั้งหมด' : 'แผนก' + escapeHTML(d)}</button>`;
+          const cls = active ? 'btn-primary-gradient' : 'bg-[var(--bg-subtle)] text-[var(--ink-muted)] border-transparent';
+          return `<button type="button" data-staff-dept="${escapeHTML(d)}" class="pixel-btn px-3 py-1.5 text-xs rounded-full ${cls}">${d === 'all' ? 'ทั้งหมด' : 'แผนก' + escapeHTML(d)}</button>`;
         }).join('');
 
         const q = document.getElementById('staff-search').value.trim().toLowerCase();
@@ -2095,24 +2014,24 @@
         grid.innerHTML = filtered.map(emp => {
           const log = getTodayLog(emp.id);
           return `
-            <div class="pixel-box-sm p-4 flex flex-col justify-between gap-3">
+            <div class="pixel-box-sm p-4 flex flex-col justify-between gap-3 hover:border-[var(--border-strong)] hover:-translate-y-0.5 transition">
               <div class="flex items-start gap-3">
-                <div class="w-12 h-12 pixel-box-sm bg-[var(--bg-subtle)] flex items-center justify-center shrink-0">
-                  ${renderPixelAvatarSVG(emp, 40)}
+                <div class="w-12 h-12 rounded-xl overflow-hidden shrink-0 shadow-sm">
+                  ${renderPixelAvatarSVG(emp, 48)}
                 </div>
                 <div class="min-w-0 flex-1">
                   <div class="font-bold text-sm truncate">${escapeHTML(emp.name)}</div>
                   <p class="text-[11px] text-[var(--ink-muted)] truncate">${escapeHTML(emp.role)}</p>
-                  <div class="flex items-center gap-1.5 mt-1 flex-wrap">
-                    <span class="font-mono-num text-[10px] font-bold px-1.5 py-0.5 bg-[var(--corp-blue-soft)] text-[var(--corp-blue)] border border-[var(--border)]">${escapeHTML(emp.id)}</span>
-                    <span class="text-[11px] font-bold text-[#10b981]">${escapeHTML(emp.dept)}</span>
+                  <div class="flex items-center gap-1.5 mt-1.5 flex-wrap">
+                    <span class="font-mono-num text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--corp-blue-soft)] text-[var(--corp-blue)]">${escapeHTML(emp.id)}</span>
+                    <span class="text-[11px] font-semibold text-[#10b981]">${escapeHTML(emp.dept)}</span>
                   </div>
                 </div>
               </div>
 
-              <div class="text-[11px] font-mono-num bg-[var(--bg-subtle)] px-2.5 py-1 border border-dashed border-[var(--border)] flex items-center justify-between">
-                <span>กะงาน:</span>
-                <strong>${escapeHTML(emp.shiftStart)} - ${escapeHTML(emp.shiftEnd)} น.</strong>
+              <div class="text-[11px] font-mono-num bg-[var(--bg-subtle)] px-3 py-1.5 rounded-lg flex items-center justify-between text-[var(--ink-muted)]">
+                <span>กะงาน</span>
+                <strong class="text-[var(--ink)]">${escapeHTML(emp.shiftStart)} - ${escapeHTML(emp.shiftEnd)} น.</strong>
               </div>
 
               <div class="flex items-center justify-between text-xs">
@@ -2121,8 +2040,8 @@
               </div>
 
               <div class="flex items-center gap-2">
-                <button type="button" data-inspect-emp="${escapeHTML(emp.id)}" class="pixel-btn flex-1 py-1.5 text-xs bg-[var(--bg-subtle)] text-[var(--ink)]">🔍 ดูประวัติ</button>
-                ${log && log.checkIn ? `<button type="button" data-show-slip="${escapeHTML(log.id)}" class="pixel-btn px-2.5 py-1.5 text-xs bg-[var(--corp-blue-soft)] text-[var(--corp-blue)]">🧾 สลิป</button>` : ''}
+                <button type="button" data-inspect-emp="${escapeHTML(emp.id)}" class="pixel-btn flex-1 py-1.5 text-xs bg-[var(--bg-subtle)] text-[var(--ink)] border-transparent">🔍 ดูประวัติ</button>
+                ${log && log.checkIn ? `<button type="button" data-show-slip="${escapeHTML(log.id)}" class="pixel-btn px-3 py-1.5 text-xs bg-[var(--corp-blue-soft)] text-[var(--corp-blue)] border-transparent">🧾 สลิป</button>` : ''}
               </div>
             </div>
           `;
@@ -2137,11 +2056,11 @@
           return;
         }
         list.innerHTML = state.feed.slice(0, 12).map(item => {
-          const dotColor = item.type === 'in' ? 'bg-[#10b981]' : item.type === 'out' ? 'bg-[#1e40af]' : 'bg-[#f59e0b]';
+          const dotColor = item.type === 'in' ? 'bg-[#10b981]' : item.type === 'out' ? 'bg-[#2563eb]' : 'bg-[#f59e0b]';
           return `
-            <li class="flex items-start gap-2.5 text-xs py-1.5 border-b border-dashed border-[var(--border)] last:border-b-0">
-              <span class="status-dot ${dotColor} mt-1 shrink-0"></span>
-              <span class="font-mono-num font-bold shrink-0 text-[var(--corp-blue)]">${escapeHTML(item.time)}</span>
+            <li class="flex items-start gap-2.5 text-xs py-2 border-b border-[var(--border)] last:border-b-0">
+              <span class="status-dot ${dotColor} mt-1.5 shrink-0"></span>
+              <span class="font-mono-num font-semibold shrink-0 text-[var(--corp-blue)]">${escapeHTML(item.time)}</span>
               <span class="text-[var(--ink)]">${escapeHTML(item.text)}</span>
             </li>
           `;
@@ -2165,26 +2084,26 @@
         const timestampShown = log.checkOut ? `${log.date} ${log.checkOut}` : `${log.date} ${log.checkIn || '-'}`;
 
         document.getElementById('slip-content').innerHTML = `
-          <div class="flex items-center gap-3 p-2.5 bg-[#eff6ff] border-2 border-[#1e40af]">
-            <div class="w-12 h-12 bg-white border-2 border-[#1e40af] flex items-center justify-center shrink-0">
-              ${renderPixelAvatarSVG(emp, 40)}
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]">
+            <div class="w-12 h-12 rounded-xl overflow-hidden shrink-0 shadow-sm">
+              ${renderPixelAvatarSVG(emp, 48)}
             </div>
             <div>
               <div class="font-bold text-sm text-[#0f172a]">${escapeHTML(emp.name)}</div>
-              <div class="font-mono-num text-[11px] font-bold text-[#1e40af]">${escapeHTML(emp.id)} · แผนก${escapeHTML(emp.dept)}</div>
-              <div class="text-[11px] text-[#475569]">กะงาน: ${escapeHTML(emp.shiftStart)} - ${escapeHTML(emp.shiftEnd)} น.</div>
+              <div class="font-mono-num text-[11px] font-semibold text-[#2563eb]">${escapeHTML(emp.id)} · แผนก${escapeHTML(emp.dept)}</div>
+              <div class="text-[11px] text-[#64748b]">กะงาน: ${escapeHTML(emp.shiftStart)} - ${escapeHTML(emp.shiftEnd)} น.</div>
             </div>
           </div>
 
-          <div class="space-y-1.5 pt-1">
-            <div class="flex justify-between"><span class="text-[#475569]">ประเภทการบันทึก:</span><strong class="font-pixel text-[11px] text-[#1e40af]">${escapeHTML(resolvedAction)}</strong></div>
-            <div class="flex justify-between"><span class="text-[#475569]">วันที่:</span><strong class="font-mono-num">${escapeHTML(formatThaiDateShort(log.date))}</strong></div>
-            <div class="flex justify-between"><span class="text-[#475569]">เวลาจริง (Timestamp):</span><strong class="font-mono-num text-[#1e40af]">${escapeHTML(timestampShown)}</strong></div>
-            <div class="flex justify-between"><span class="text-[#475569]">เวลาเข้า / ออก:</span><strong class="font-mono-num">${escapeHTML(log.checkIn || '-')} → ${escapeHTML(log.checkOut || '-')}</strong></div>
-            <div class="flex justify-between"><span class="text-[#475569]">รูปแบบการทำงาน:</span><strong>${getModeLabel(log.mode)}</strong></div>
-            ${calc.total > 0 ? `<div class="flex justify-between"><span class="text-[#475569]">ชั่วโมงรวม / OT:</span><strong class="font-mono-num">${calc.total} ชม.${calc.ot > 0 ? ' (OT +' + calc.ot + ' ชม.)' : ''}</strong></div>` : ''}
-            <div class="flex justify-between items-center"><span class="text-[#475569]">สถานะ:</span><span>${getStatusBadgeHTML(log, emp)}</span></div>
-            ${log.note ? `<div class="pt-1 text-[11px] text-[#475569]">หมายเหตุ: <span class="text-[#0f172a] font-medium">${escapeHTML(log.note)}</span></div>` : ''}
+          <div class="space-y-2 pt-1">
+            <div class="flex justify-between"><span class="text-[#64748b]">ประเภทการบันทึก:</span><strong class="text-[11px] text-[#2563eb]">${escapeHTML(resolvedAction)}</strong></div>
+            <div class="flex justify-between"><span class="text-[#64748b]">วันที่:</span><strong class="font-mono-num">${escapeHTML(formatThaiDateShort(log.date))}</strong></div>
+            <div class="flex justify-between"><span class="text-[#64748b]">เวลาจริง (Timestamp):</span><strong class="font-mono-num text-[#2563eb]">${escapeHTML(timestampShown)}</strong></div>
+            <div class="flex justify-between"><span class="text-[#64748b]">เวลาเข้า / ออก:</span><strong class="font-mono-num">${escapeHTML(log.checkIn || '-')} → ${escapeHTML(log.checkOut || '-')}</strong></div>
+            <div class="flex justify-between"><span class="text-[#64748b]">รูปแบบการทำงาน:</span><strong>${getModeLabel(log.mode)}</strong></div>
+            ${calc.total > 0 ? `<div class="flex justify-between"><span class="text-[#64748b]">ชั่วโมงรวม / OT:</span><strong class="font-mono-num">${calc.total} ชม.${calc.ot > 0 ? ' (OT +' + calc.ot + ' ชม.)' : ''}</strong></div>` : ''}
+            <div class="flex justify-between items-center"><span class="text-[#64748b]">สถานะ:</span><span>${getStatusBadgeHTML(log, emp)}</span></div>
+            ${log.note ? `<div class="pt-1 text-[11px] text-[#64748b]">หมายเหตุ: <span class="text-[#0f172a] font-medium">${escapeHTML(log.note)}</span></div>` : ''}
           </div>
         `;
 
@@ -2194,13 +2113,13 @@
         for (let i = 0; i < 42; i++) {
           const code = seedStr.charCodeAt(i % seedStr.length) + i * 7;
           const w = (code % 3 === 0) ? 4 : (code % 2 === 0 ? 2 : 1);
-          barsHtml += `<div style="width:${w}px;height:${26 + (code % 10)}px;background:#1e3a8a;"></div>`;
+          barsHtml += `<div style="width:${w}px;height:${26 + (code % 10)}px;background:#0f172a;border-radius:1px;"></div>`;
         }
         barcodeEl.innerHTML = barsHtml;
         document.getElementById('slip-code-text').textContent = `REF: ${slipNo}`;
 
         currentSlipText = [
-          '=== TIMEPULSE PIXEL HR · TIME PUNCH SLIP ===',
+          '=== TIMEPULSE HR · TIME PUNCH SLIP ===',
           `เลขที่สลิป: ${slipNo}`,
           `พนักงาน: ${emp.id} ${emp.name} (แผนก${emp.dept})`,
           `กะงาน: ${emp.shiftStart} - ${emp.shiftEnd}`,
@@ -2258,39 +2177,39 @@
         });
 
         document.getElementById('emp-detail-body').innerHTML = `
-          <div class="flex items-center gap-3 pixel-box-sm p-3 bg-[var(--bg-subtle)]">
-            <div class="w-14 h-14 pixel-box-sm bg-[var(--bg-card)] flex items-center justify-center shrink-0">
-              ${renderPixelAvatarSVG(emp, 46)}
+          <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border)]">
+            <div class="w-14 h-14 rounded-2xl overflow-hidden shrink-0 shadow-sm">
+              ${renderPixelAvatarSVG(emp, 56)}
             </div>
             <div>
               <div class="font-bold text-base">${escapeHTML(emp.name)} <span class="font-mono-num text-xs text-[var(--corp-blue)]">(${escapeHTML(emp.id)})</span></div>
               <div class="text-xs text-[var(--ink-muted)]">${escapeHTML(emp.role)} · แผนก${escapeHTML(emp.dept)}</div>
-              <div class="text-xs font-mono-num font-bold text-[var(--corp-blue)] mt-0.5">กะงาน: ${escapeHTML(emp.shiftStart)} - ${escapeHTML(emp.shiftEnd)} น.</div>
+              <div class="text-xs font-mono-num font-medium text-[var(--ink-muted)] mt-0.5">กะงาน: ${escapeHTML(emp.shiftStart)} - ${escapeHTML(emp.shiftEnd)} น.</div>
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="pixel-box-sm p-2">
-              <div class="text-[10px] text-[var(--ink-muted)]">บันทึกทั้งหมด</div>
-              <div class="font-pixel text-lg font-bold">${empLogs.length}</div>
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="pixel-box-sm p-3">
+              <div class="text-[11px] text-[var(--ink-muted)]">บันทึกทั้งหมด</div>
+              <div class="font-mono-num text-xl font-bold mt-0.5">${empLogs.length}</div>
             </div>
-            <div class="pixel-box-sm p-2">
-              <div class="text-[10px] text-[var(--ink-muted)]">ชั่วโมงรวม</div>
-              <div class="font-pixel text-lg font-bold text-[var(--corp-blue)]">${sumHrs.toFixed(1)}h</div>
+            <div class="pixel-box-sm p-3">
+              <div class="text-[11px] text-[var(--ink-muted)]">ชั่วโมงรวม</div>
+              <div class="font-mono-num text-xl font-bold text-[var(--corp-blue)] mt-0.5">${sumHrs.toFixed(1)}h</div>
             </div>
-            <div class="pixel-box-sm p-2">
-              <div class="text-[10px] text-[var(--ink-muted)]">OT รวม</div>
-              <div class="font-pixel text-lg font-bold text-[#10b981]">${sumOt.toFixed(1)}h</div>
+            <div class="pixel-box-sm p-3">
+              <div class="text-[11px] text-[var(--ink-muted)]">OT รวม</div>
+              <div class="font-mono-num text-xl font-bold text-[#10b981] mt-0.5">${sumOt.toFixed(1)}h</div>
             </div>
           </div>
 
           <div>
-            <div class="text-xs font-bold mb-2">ประวัติการลงเวลาล่าสุด</div>
-            <div class="max-h-48 overflow-y-auto space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--ink-muted)] mb-2">ประวัติการลงเวลาล่าสุด</div>
+            <div class="max-h-48 overflow-y-auto space-y-2">
               ${empLogs.length === 0 ? '<p class="text-xs text-[var(--ink-muted)]">ยังไม่มีประวัติ</p>' : empLogs.map(l => `
-                <div class="pixel-box-sm px-3 py-2 text-xs flex items-center justify-between gap-2">
+                <div class="pixel-box-sm px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
                   <div>
-                    <span class="font-mono-num font-bold">${escapeHTML(l.date)}</span>
+                    <span class="font-mono-num font-semibold">${escapeHTML(l.date)}</span>
                     <span class="text-[var(--ink-muted)] ml-1">${getModeLabel(l.mode)}</span>
                   </div>
                   <div class="font-mono-num">${escapeHTML(l.checkIn || '-')} → ${escapeHTML(l.checkOut || '-')}</div>
@@ -2460,14 +2379,14 @@
           btnEmp.className = 'role-btn active-user';
           btnAdm.className = 'role-btn';
           badge.textContent = 'EMPLOYEE PORTAL';
-          badge.className = 'pixel-badge bg-[var(--ontime-green-bg)] text-[var(--ontime-green-ink)] font-pixel text-[10px]';
+          badge.className = 'pixel-badge bg-[var(--ontime-green-bg)] text-[var(--ontime-green-ink)] text-[10px] tracking-wide';
           document.getElementById('portal-employee').classList.remove('hidden-el');
           document.getElementById('portal-admin').classList.add('hidden-el');
         } else {
           btnEmp.className = 'role-btn';
           btnAdm.className = 'role-btn active-admin';
           badge.textContent = 'ADMIN CONSOLE';
-          badge.className = 'pixel-badge bg-[var(--corp-blue-soft)] text-[var(--corp-blue)] font-pixel text-[10px]';
+          badge.className = 'pixel-badge bg-[var(--corp-blue-soft)] text-[var(--corp-blue)] text-[10px] tracking-wide';
           document.getElementById('portal-employee').classList.add('hidden-el');
           document.getElementById('portal-admin').classList.remove('hidden-el');
         }
@@ -2493,14 +2412,14 @@
         document.getElementById('btn-theme').addEventListener('click', () => {
           document.body.classList.toggle('crt-dark');
           const isDark = document.body.classList.contains('crt-dark');
-          document.getElementById('theme-label').textContent = isDark ? '☀️ DAY' : '🌙 NIGHT';
+          document.getElementById('theme-label').textContent = isDark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
           playPixelSound('click');
           if (activePortal === 'admin' && isAdminAuth && activeAdminTab === 'analytics') renderAnalytics();
         });
 
         document.getElementById('btn-sfx').addEventListener('click', () => {
           sfxEnabled = !sfxEnabled;
-          document.getElementById('sfx-label').textContent = sfxEnabled ? '🔊 8-BIT' : '🔇 MUTE';
+          document.getElementById('sfx-label').textContent = sfxEnabled ? '🔊 เสียง' : '🔇 ปิดเสียง';
           if (sfxEnabled) playPixelSound('click');
         });
 
@@ -2549,7 +2468,7 @@
             selectedWorkMode = btn.dataset.mode;
             document.querySelectorAll('.mode-btn').forEach(b => {
               const active = b.dataset.mode === selectedWorkMode;
-              b.className = `mode-btn pixel-btn py-2 px-2 text-xs ${active ? 'bg-[#1e40af] text-white' : 'bg-[var(--bg-card)] text-[var(--ink)]'}`;
+              b.className = `mode-btn pixel-btn py-2.5 px-2 text-xs ${active ? 'btn-primary-gradient' : 'bg-[var(--bg-card)] text-[var(--ink)]'}`;
             });
             playPixelSound('click');
           });
@@ -2561,7 +2480,7 @@
             document.getElementById('sim-time-display').textContent = simTimePreset === 'live' ? 'ใช้เวลาจริง' : `จำลอง ${simTimePreset} น.`;
             document.querySelectorAll('.sim-btn').forEach(b => {
               const active = b.dataset.sim === simTimePreset;
-              b.className = `sim-btn pixel-btn py-1.5 text-[11px] ${active ? 'bg-[var(--corp-blue-soft)] text-[var(--corp-blue)]' : 'bg-[var(--bg-card)] text-[var(--ink)]'}`;
+              b.className = `sim-btn pixel-btn py-2 text-[11px] ${active ? 'bg-[var(--corp-blue-soft)] text-[var(--corp-blue)] border-transparent' : 'bg-[var(--bg-card)] text-[var(--ink)]'}`;
             });
             playPixelSound('click');
           });
@@ -2622,7 +2541,7 @@
             analyticsPeriod = btn.dataset.period;
             document.querySelectorAll('.period-btn').forEach(b => {
               const active = b.dataset.period === analyticsPeriod;
-              b.className = `period-btn pixel-btn px-3 py-1.5 text-xs ${active ? 'bg-[#1e40af] text-white' : 'bg-[var(--bg-card)] text-[var(--ink)]'}`;
+              b.className = `period-btn pixel-btn px-3 py-1.5 text-xs ${active ? 'btn-primary-gradient' : 'bg-transparent border-transparent text-[var(--ink-muted)] shadow-none'}`;
             });
             playPixelSound('click');
             renderAnalytics();
@@ -2726,7 +2645,7 @@
           saveState();
           playPixelSound('punch_in');
           document.getElementById('modal-staff').classList.add('hidden-el');
-          showToast(`👾 เพิ่มพนักงาน ${name} (${newId}) เรียบร้อย`, 'success');
+          showToast(`✨ เพิ่มพนักงาน ${name} (${newId}) เรียบร้อย`, 'success');
           renderAll();
         });
 
@@ -2760,10 +2679,10 @@
         const s = getLiveSummaryForBot();
 
         if (!q) {
-          return 'สวัสดีครับ! ผมคือ PULSE AI BOT พิมพ์ถามได้เลย เช่น วิธีลงเวลา, เข้าหน้า Admin ยังไง, สรุปสถานะวันนี้ หรือมีแผนกอะไรบ้างครับ';
+          return 'สวัสดีครับ! ผมคือ Pulse AI Assistant พิมพ์ถามได้เลย เช่น วิธีลงเวลา, เข้าหน้า Admin ยังไง, สรุปสถานะวันนี้ หรือมีแผนกอะไรบ้างครับ';
         }
         if (/(สวัสดี|หวัดดี|hello|hi|ดีครับ|ดีค่ะ)/.test(q)) {
-          return 'สวัสดีครับ! ผมคือ PULSE AI BOT ผู้ช่วยข้อมูลของระบบ TIMEPULSE PIXEL HR ต้องการสอบถามเรื่องวิธีลงเวลาเข้า-ออกงาน การเข้าหน้า Admin หรือดูสรุปสถิติวันนี้ดีครับ?';
+          return 'สวัสดีครับ! ผมคือ Pulse AI Assistant ผู้ช่วยข้อมูลของระบบ TIMEPULSE HR ต้องการสอบถามเรื่องวิธีลงเวลาเข้า-ออกงาน การเข้าหน้า Admin หรือดูสรุปสถิติวันนี้ดีครับ?';
         }
         if (/(สรุป|วันนี้|สถิติตอนนี้|กี่คน|สถานะสด)/.test(q)) {
           return `📊 สรุปสถานะพนักงานวันนี้ (${formatThaiDateShort(TODAY_STR)}):\n• พนักงานทั้งหมด: ${s.total} คน\n• เข้างานปกติ: ${s.onTime} คน\n• มาสาย: ${s.late} คน\n• ลา: ${s.leave} คน\n• รอลงเวลา: ${s.pending} คน\n\nเข้าไปดูกราฟรายวัน/เดือน/ปี ละเอียดได้ที่หน้า Admin ครับ`;
@@ -2779,11 +2698,11 @@
           const empLines = state.employees.map(e => `• ${e.id} ${String(e.name).split(' ')[0]} (${e.dept}, กะ ${e.shiftStart}-${e.shiftEnd})`).join('\n');
           return `👥 รายชื่อพนักงานทั้งหมด ${state.employees.length} คน:\n${empLines}`;
         }
-        if (/(ธีม|สี|night|day|เสียง|8-bit|mute|crt|pixel)/.test(q)) {
-          return '🎨 การปรับแต่งหน้าจอและเสียง:\n• มุมขวาบนมีปุ่ม "🌙 NIGHT / ☀️ DAY" สำหรับสลับโหมดสว่าง-มืด\n• ปุ่ม "🔊 8-BIT / 🔇 MUTE" สำหรับเปิดหรือปิดเสียงตอกบัตรสไตล์ 8-bit ครับ';
+        if (/(ธีม|สี|night|day|เสียง|8-bit|mute|crt|pixel|โหมด)/.test(q)) {
+          return '🎨 การปรับแต่งหน้าจอและเสียง:\n• มุมขวาบนมีปุ่ม "🌙 โหมดมืด / ☀️ โหมดสว่าง" สำหรับสลับธีม\n• ปุ่ม "🔊 เสียง / 🔇 ปิดเสียง" สำหรับเปิดหรือปิดเสียงแจ้งเตือนครับ';
         }
         if (/(ทำอะไร|ภาพรวม|เว็บนี้|คืออะไร|ฟีเจอร์|แนะนำ|help|ช่วย)/.test(q)) {
-          return '📌 TIMEPULSE PIXEL HR คือระบบบันทึกเวลาเข้า-ออกพนักงานและสถิติการทำงาน ในธีม Corporate Smart & Clock Pixel เชื่อมต่อฐานข้อมูล Google Sheets\n\nแบ่งออกเป็น 2 หน้าหลักชัดเจน:\n1. หน้าพนักงาน: กรอกรหัสเพื่อตอกบัตรเข้า-ออกงาน พักเบรก และรับสลิปยืนยันทันที\n2. หน้า Admin: ดูกราฟสถิติรายวัน/รายเดือน/รายปี แยกตามแผนก แก้ไขเวลา เพิ่มพนักงาน และส่งออก CSV';
+          return '📌 TIMEPULSE HR คือระบบบันทึกเวลาเข้า-ออกพนักงานและสถิติการทำงาน เชื่อมต่อฐานข้อมูล Google Sheets\n\nแบ่งออกเป็น 2 หน้าหลักชัดเจน:\n1. หน้าพนักงาน: กรอกรหัสเพื่อตอกบัตรเข้า-ออกงาน พักเบรก และรับสลิปยืนยันทันที\n2. หน้า Admin: ดูกราฟสถิติรายวัน/รายเดือน/รายปี แยกตามแผนก แก้ไขเวลา เพิ่มพนักงาน และส่งออก CSV';
         }
         return 'ผมยังจับใจความคำถามนี้ได้ไม่ชัดเจนครับ ลองถามเกี่ยวกับหัวข้อเหล่านี้ได้เลย:\n• "เว็บนี้ทำอะไรได้บ้าง?"\n• "วิธีลงเวลาเข้า-ออกงาน"\n• "เข้าหน้า Admin ยังไง"\n• "สรุปสถานะวันนี้"\n• "มีแผนกและรหัสพนักงานอะไรบ้าง"';
       }
@@ -2794,7 +2713,7 @@
         if (aiBotHistory.length === 0) {
           aiBotHistory.push({
             role: 'bot',
-            text: 'สวัสดีครับ! ผมคือ PULSE AI BOT 🤖\nยินดีให้ข้อมูลเกี่ยวกับระบบ TIMEPULSE PIXEL HR ทั้งวิธีลงเวลา การเข้าหน้า Admin และสรุปสถานะวันนี้ครับ'
+            text: 'สวัสดีครับ! ผมคือ Pulse AI Assistant 🤖\nยินดีให้ข้อมูลเกี่ยวกับระบบ TIMEPULSE HR ทั้งวิธีลงเวลา การเข้าหน้า Admin และสรุปสถานะวันนี้ครับ'
           });
         }
         box.innerHTML = aiBotHistory.map(m =>
